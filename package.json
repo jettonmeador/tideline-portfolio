@@ -7,9 +7,11 @@
     "build": "node scripts/build.cjs",
     "thumbs": "node scripts/thumbs.cjs",
     "share": "node scripts/share.cjs",
+    "credits": "node scripts/credits.cjs",
+    "links": "node scripts/check-links.cjs",
     "serve": "node scripts/serve.cjs",
     "check": "node scripts/check-tokens.cjs && node scripts/check-a11y.cjs",
-    "all": "npm run thumbs && npm run share && npm run build && npm run check"
+    "all": "npm run thumbs && npm run credits && npm run build && npm run share && npm run build && npm run check && npm run links"
   },
   "devDependencies": {
     "axe-core": "^4.10.0"

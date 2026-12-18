@@ -1,0 +1,78 @@
+{
+  "brand-kit": {
+    "commit": "2aea42c",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": []
+  },
+  "water-journey": {
+    "commit": "ee9ac85",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": [
+      {
+        "path": "fonts/OFL-Fraunces.txt",
+        "url": "https://github.com/jettonmeador/tideline-water-journey/blob/ee9ac85/fonts/OFL-Fraunces.txt"
+      },
+      {
+        "path": "fonts/OFL-Inter.txt",
+        "url": "https://github.com/jettonmeador/tideline-water-journey/blob/ee9ac85/fonts/OFL-Inter.txt"
+      }
+    ]
+  },
+  "literacy-story": {
+    "commit": "a2f96a8",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": []
+  },
+  "food-safety-coach": {
+    "commit": "9ea02e2",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": []
+  },
+  "feedback-sim": {
+    "commit": "2044aff",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": []
+  },
+  "plant-cell-3d": {
+    "commit": "4eeb509",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": [
+      {
+        "path": "fonts/OFL-Fraunces.txt",
+        "url": "https://github.com/jettonmeador/tideline-plant-cell-3d/blob/4eeb509/fonts/OFL-Fraunces.txt"
+      },
+      {
+        "path": "fonts/OFL-Inter.txt",
+        "url": "https://github.com/jettonmeador/tideline-plant-cell-3d/blob/4eeb509/fonts/OFL-Inter.txt"
+      },
+      {
+        "path": "vendor/three/LICENSE",
+        "url": "https://github.com/jettonmeador/tideline-plant-cell-3d/blob/4eeb509/vendor/three/LICENSE"
+      }
+    ]
+  },
+  "tidepool-catch": {
+    "commit": "07e716b",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": []
+  },
+  "spot-the-phish": {
+    "commit": "d398f6f",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": []
+  },
+  "study-buddy": {
+    "commit": "c42ba3e",
+    "creditsFile": null,
+    "credits": null,
+    "licenseFiles": []
+  }
+}

@@ -16,6 +16,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 const site = read("site.config.json");
 const { builds } = read("builds.json");
 const credits = fs.existsSync(path.join(ROOT, "credits.json")) ? read("credits.json") : null;
+const found = fs.existsSync(path.join(ROOT, "credits.found.json")) ? read("credits.found.json") : {};
 
 const INDEXING = site.allowSearchIndexing === true;
 const abs = (p = "") => site.siteUrl + p.replace(/^\//, "");
@@ -378,15 +379,25 @@ ${nav(root, "credits")}
     <p class="tl-overline">Credits</p>
     <h1 class="tl-h1">Credits and <em>licenses</em></h1>
     ${blocks(c.intro).replace(/tl-body/g, "tl-lede")}
+    <nav class="jump" aria-label="Credits by build">
+      <p class="jump__title" aria-hidden="true">Jump to</p>
+      <ul role="list"><li><a href="#cr-site">This site</a></li>${builds.map((b) => `<li><a href="#cr-${b.slug}">${esc(b.name)}</a></li>`).join("")}</ul>
+    </nav>
     <section class="credits-group" aria-labelledby="cr-site">
       <h2 class="tl-h3" id="cr-site">This site</h2>
       <ul class="credit-list" role="list">${c.site.map(row).join("")}</ul>
     </section>
 ${builds.map((b) => {
-  const list = (c.builds && c.builds[b.slug]) || [];
+  const f = found[b.slug] || {};
+  const list = [...(f.credits || []), ...((c.builds && c.builds[b.slug]) || [])];
+  const files = f.licenseFiles && f.licenseFiles.length
+    ? `License files in the repo: ${f.licenseFiles.map((l) => `<a href="${l.url}">${esc(l.path)}</a>`).join(", ")}.`
+    : "No license file in the repo yet.";
+  const creditsFile = f.creditsFile ? ` Credits from its <a href="${f.creditsFile}">CREDITS.md</a>.` : " No CREDITS.md yet.";
   return `    <section class="credits-group" aria-labelledby="cr-${b.slug}">
       <h2 class="tl-h3" id="cr-${b.slug}"><a href="${root}work/${b.slug}/">${esc(b.name)}</a></h2>
-      ${list.length ? `<ul class="credit-list" role="list">${list.map(row).join("")}</ul>` : `<p class="tl-body">Credits for this build are being gathered.</p>`}
+      ${list.length ? `<ul class="credit-list" role="list">${list.map(row).join("")}</ul>` : ""}
+      <p class="credits-files">${files}${creditsFile} Checked at commit <code>${esc(b.commit)}</code>.</p>
     </section>`;
 }).join("\n")}
   </div>

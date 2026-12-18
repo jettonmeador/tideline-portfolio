@@ -1,0 +1,63 @@
+{
+  "intro": [
+    "These builds stand on other people’s work: typefaces, a 3D library, open data and open textbooks. This page lists what each repository records about that work and its license, checked against the commit named in each case study.",
+    "None of the nine repositories has a CREDITS.md file or a license for its own code yet. The code is public to read, but it is not yet licensed for reuse. Where a repository does not record who made something, this page says so."
+  ],
+  "site": [
+    { "what": "Fraunces typeface, for headings", "detail": "Copyright 2018 The Fraunces Project Authors (Undercase Type). [SIL Open Font License 1.1](../fonts/OFL-Fraunces.txt). Latin subset, self-hosted, copied from Inside a plant cell." },
+    { "what": "Inter typeface, for everything else", "detail": "Copyright 2020 The Inter Project Authors (Rasmus Andersson). [SIL Open Font License 1.1](../fonts/OFL-Inter.txt). Latin subset, self-hosted." },
+    { "what": "Logo, design tokens and components", "detail": "From the [Tideline brand kit](https://github.com/jettonmeador/tideline-brand-kit) at commit `2aea42c`." },
+    { "what": "Hero illustration", "detail": "A tideline on a beach, drawn in code as SVG for this site from the brand colors. No image generator or stock art." },
+    { "what": "Thumbnails and share images", "detail": "Screenshots of each build, run locally from its repository and taken with [Playwright](https://playwright.dev/) (Apache License 2.0). Used at build time only, not shipped." },
+    { "what": "Accessibility checks", "detail": "[axe-core](https://github.com/dequelabs/axe-core) by Deque Systems (Mozilla Public License 2.0). Used at build time only, not shipped." }
+  ],
+  "builds": {
+    "brand-kit": [
+      { "what": "Fraunces and Inter", "detail": "Loaded from Google Fonts. No font license files are kept in the repo." },
+      { "what": "“Planning by the sea” illustration", "detail": "The illustration style example. The repo calls it “the supplied illustration” and does not record its maker or license." },
+      { "what": "axe-core", "detail": "Deque Systems, Mozilla Public License 2.0. A development tool for the check script." }
+    ],
+    "water-journey": [
+      { "what": "Fraunces and Inter", "detail": "SIL Open Font License 1.1, self-hosted with license files in `fonts/`. Credited on the lesson’s About page." },
+      { "what": "Illustrations", "detail": "Drawn in code as SVG by Tideline Learning Studio. The About page says no image generator or stock art was used." },
+      { "what": "Standard", "detail": "NGSS MS-ESS2-4, cited in the teacher guide." }
+    ],
+    "literacy-story": [
+      { "what": "Literacy data", "detail": "Our World in Data, [Literate and illiterate world population](https://ourworldindata.org/grapher/literate-and-illiterate-world-population), CC BY 4.0. Citation: “UNESCO (1957) and other sources, with major processing by Our World in Data.” Data that Our World in Data took from other providers stays under those providers’ terms." },
+      { "what": "Sources within the data", "detail": "OECD (2014) How Was Life?, UNESCO (1953), UNESCO (1957) World Illiteracy at Mid-Century, and the UNESCO Institute for Statistics, as listed in the repo’s data notes." },
+      { "what": "Fraunces and Inter", "detail": "Loaded from Google Fonts. No font license files are kept in the repo." }
+    ],
+    "food-safety-coach": [
+      { "what": "Content source", "detail": "FDA Food Code 2022. The repo lists every number with its Food Code section in `CONTENT.md`, and says none have yet been ticked against the official text." },
+      { "what": "Fraunces and Inter", "detail": "Self-hosted. The font file comments name the SIL Open Font License, but the license texts are not yet in the repo." },
+      { "what": "QR code library", "detail": "The [qrcode](https://www.npmjs.com/package/qrcode) npm package, used at build time for the manager guide." }
+    ],
+    "feedback-sim": [
+      { "what": "Illustrations of Marcus and the meeting room", "detail": "Seven WebP images. The repo does not yet record who made them or under what license." },
+      { "what": "Room sound", "detail": "Generated in the browser with the Web Audio API. No audio files." },
+      { "what": "Fraunces and Inter", "detail": "Loaded from Google Fonts." }
+    ],
+    "plant-cell-3d": [
+      { "what": "three.js r187", "detail": "MIT License, copyright 2010–2026 three.js authors. Vendored with its license in `vendor/three/LICENSE`, and the license comment is kept in the built bundle." },
+      { "what": "Science sources", "detail": "Clark, Douglas and Choi, [Biology 2e](https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells), sections 4.3 and 4.4, OpenStax, Rice University, 2018. Fowler, Roush and Wise, [Concepts of Biology](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells), section 3.3, OpenStax, Rice University, 2013." },
+      { "what": "Fraunces and Inter", "detail": "SIL Open Font License 1.1, self-hosted with license files in `fonts/`." }
+    ],
+    "tidepool-catch": [
+      { "what": "Pixel art", "detail": "Cut from two source images in `assets/source/`. The README calls them “the two original images” and the milestone 1 commit “the supplied art”. The repo does not record who made them." },
+      { "what": "Sound and music", "detail": "Made in the browser with the Web Audio API. No audio files." },
+      { "what": "Fraunces and Inter", "detail": "Loaded from Google Fonts." },
+      { "what": "Standards", "detail": "Common Core 4.NF.A.1, 4.NF.A.2, 4.NF.B.3a and b, with links to 5.NF.A.1 and 5.NF.A.2, in the teacher guide." }
+    ],
+    "spot-the-phish": [
+      { "what": "Illustrations and icons", "detail": "Hand-drawn SVG in `assets/illustrations.js`. No third-party icon set." },
+      { "what": "Names and addresses", "detail": "Harborview Credit Union and every email address are fictional, using reserved `.example` and `.test` domains." },
+      { "what": "Fraunces and Inter", "detail": "Loaded from Google Fonts." }
+    ],
+    "study-buddy": [
+      { "what": "Reading sources", "detail": "The reading was written for the project and checked against: National Weather Service, “The Black Sunday Dust Storm of April 14, 1935”; PBS American Experience, “Surviving the Dust Bowl”; USDA Natural Resources Conservation Service, “A Brief History of NRCS”; Library of Congress, Worlds Revealed blog (2023); USDA Forest Service, Northern Research Station (2018); and the National Drought Mitigation Center, University of Nebraska–Lincoln, “The Dust Bowl”." },
+      { "what": "AI model", "detail": "Claude, by Anthropic, through the Claude API, called only from the teacher’s own Cloudflare Worker. Not yet deployed." },
+      { "what": "Server", "detail": "Cloudflare Workers and Durable Objects, with the Wrangler and Anthropic SDK packages." },
+      { "what": "Fraunces and Inter", "detail": "Loaded from Google Fonts." }
+    ]
+  }
+}
