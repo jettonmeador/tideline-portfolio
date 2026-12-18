@@ -1,0 +1,35 @@
+{
+  "description": "Nine learning tools from Tideline Learning Studio: scroll stories, a 3D model, a game, a training simulation and more. Each case study tells the true story of the build.",
+  "shareAlt": "Tideline Learning Studio: Selected Work. A tideline on a beach, drawn in calm layered lines.",
+  "overline": "Selected work · Nine builds",
+  "titleHtml": "Learning tools, built to be <em>used</em>",
+  "lede": "Made for classrooms, training rooms and the phone in your pocket. Each case study tells the true story: what was hard, what failed first, and what I would measure next.",
+  "workIntro": "Tap any build for its case study. Every number in them comes from the build’s own code, tests and history.",
+  "howIntro": "The habits behind these nine builds.",
+  "principles": [
+    {
+      "title": "Start with the moment of use",
+      "body": "Who is holding it, and where? A grade 6 class on tablets, a cook with wet hands, a new manager before a hard conversation. The format follows from that."
+    },
+    {
+      "title": "One brand kit, one set of rules",
+      "body": "Every build follows the studio brand kit’s tokens and standing rules, with WCAG 2.2 AA as the floor. Each repo has a check script that tests its pages at laptop and phone widths."
+    },
+    {
+      "title": "Three milestones, each one saved",
+      "body": "Most builds ship in three milestones: a working core, then depth and polish, then a fresh-eyes review and hand-off. Each milestone is a commit on main you can read."
+    },
+    {
+      "title": "Plain web, small and fast",
+      "body": "Hand-written HTML, CSS and JavaScript. Libraries only where they earn their place, like three.js for a 3D cell."
+    },
+    {
+      "title": "Honest about results",
+      "body": "No build here has been piloted with learners yet, so no case study claims learning gains. Each one says what a pilot should measure instead."
+    }
+  ],
+  "about": [
+    "Tideline Learning Studio makes learning tools for teachers, instructional designers and corporate trainers. This site collects nine of them, from the studio’s brand kit to a study helper that is still being built.",
+    "Every build is live, and its code is a public repository on GitHub. Read the code, run the checks yourself, or open the live version on your phone."
+  ]
+}

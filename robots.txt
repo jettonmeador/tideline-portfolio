@@ -1,0 +1,7 @@
+# Search indexing is OFF while the portfolio is in review.
+# Every page carries <meta name="robots" content="noindex">, which is what keeps
+# it out of search results. Crawling stays allowed so search engines can see
+# that tag. To go live: set "allowSearchIndexing": true in site.config.json and
+# run npm run build. That removes the tag and adds the sitemap line below.
+User-agent: *
+Allow: /

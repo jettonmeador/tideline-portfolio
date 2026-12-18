@@ -1,0 +1,17 @@
+/* Self-hosted brand fonts (SIL Open Font License, see OFL-*.txt).
+   Latin subset, cut down from the Google Fonts files with fontTools so pages
+   load without fonts.googleapis.com. Fraunces is fixed at Medium 500 (the only
+   heading weight the brand uses) and keeps its optical size axis (14–72);
+   Inter keeps weights 400–600. */
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("fraunces-roman.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fraunces-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("inter.woff2") format("woff2");
+}
