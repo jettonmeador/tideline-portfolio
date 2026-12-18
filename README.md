@@ -68,8 +68,9 @@ alone.
    for reuse, and the Credits page says so.
 5. **Food Safety Coach:** have a food safety professional tick the numbers in
    its `CONTENT.md` before it is shown as ready for learners.
-6. **Refresh Spot the Phish and Study Buddy at their milestone 3:** update
-   `commit`, the case study text, `status` (remove `in-progress`) and run
+6. **Confirm Study Buddy’s tenth tutor-rules case:** its second live run
+   passed 9 of 10, and the prompt fix for the tenth is on main. After the next
+   live run, update the Study Buddy entry in `builds.json` and run
    `npm run all`.
 7. **Personal details for About:** the About section names the studio, not
    you. Add your name, where you work, and how to reach you if you want

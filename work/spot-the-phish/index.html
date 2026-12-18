@@ -49,7 +49,7 @@
     <p class="tl-overline">Case study 08 of 09</p>
     <h1 class="tl-h1 cs-title">Spot the Phish</h1>
     <p class="tl-lede">A 10-minute phishing awareness module for front-line staff, packaged as SCORM 1.2 so any LMS can track it.</p>
-    <div class="tl-callout tl-callout--tip cs-status" role="note"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg><p class="tl-callout__title">Still being built</p><p class="tl-callout__body">This case study tells the story from what is on main on 18 December 2026, which is milestone 1 of 3. It needs a refresh at milestone 3.</p></div>
+    
     <div class="tl-btn-group">
       <a class="tl-btn tl-btn--primary" href="https://jettonmeador.github.io/tideline-spot-the-phish/">Open the live build <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/></svg></a>
       <a class="tl-btn tl-btn--secondary" href="https://github.com/jettonmeador/tideline-spot-the-phish"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/></svg> Read the code</a>
@@ -57,17 +57,17 @@
   </header>
   <figure class="wrap cs-shot">
     <img class="" src="../../assets/thumbs/spot-the-phish-960.webp" srcset="../../assets/thumbs/spot-the-phish-640.webp 640w, ../../assets/thumbs/spot-the-phish-960.webp 960w, ../../assets/thumbs/spot-the-phish-1280.webp 1280w" sizes="(min-width: 1140px) 1080px, 94vw" width="1280" height="800" alt="The practice inbox: a mock mail app with an email titled “Action required: mailbox storage full” open, and Mark safe and Report phishing buttons." fetchpriority="high" decoding="async">
-    <figcaption class="tl-caption">The practice inbox with the first email open, in preview mode. Run locally from the repo at commit <code>d398f6f</code>.</figcaption>
+    <figcaption class="tl-caption">The practice inbox with the first email open, in preview mode. Run locally from the repo at commit <code>6ca9c82</code> (version 1.0).</figcaption>
   </figure>
   <div class="wrap cs-body">
     <aside class="cs-aside">
       <dl class="facts">
         <div class="facts__row"><dt>Audience</dt><dd>Front-line staff, written for member services at a fictional credit union, and the L&amp;D teams who load it into their LMS.</dd></div>
-        <div class="facts__row"><dt>Skills</dt><dd>SCORM 1.2 run-time and packaging, Scenario-based learning, Simulation design, Assessment with feedback and retakes, Accessibility, Test harness engineering</dd></div>
-        <div class="facts__row"><dt>Tools</dt><dd>HTML, CSS, JavaScript, Inline SVG, Node (zlib), Playwright, axe-core</dd></div>
+        <div class="facts__row"><dt>Skills</dt><dd>SCORM 1.2 run-time and packaging, Scenario-based learning, Simulation design, Assessment with feedback and retakes, Accessibility, Test harness engineering, Manager-facing guides</dd></div>
+        <div class="facts__row"><dt>Tools</dt><dd>HTML, CSS, JavaScript, Inline SVG, Node (zlib), Playwright, axe-core, scorm-again (tests only)</dd></div>
         <div class="facts__row"><dt>Live build</dt><dd><a href="https://jettonmeador.github.io/tideline-spot-the-phish/">jettonmeador.github.io/tideline-spot-the-phish/</a></dd></div>
         <div class="facts__row"><dt>Code</dt><dd><a href="https://github.com/jettonmeador/tideline-spot-the-phish">github.com/jettonmeador/tideline-spot-the-phish</a></dd></div>
-        <div class="facts__row"><dt>Last checked</dt><dd>18 December 2026, against commit <code>d398f6f</code> on main</dd></div>
+        <div class="facts__row"><dt>Last checked</dt><dd>18 December 2026, against commit <code>6ca9c82</code> on main</dd></div>
       </dl>
       <nav class="toc" aria-label="On this page">
         <p class="toc__title" aria-hidden="true">On this page</p>
@@ -79,33 +79,38 @@
         <p class="cs-part__num" aria-hidden="true">01</p>
         <h2 class="tl-h2" id="problem-h">The problem</h2>
         <p class="tl-body">Phishing training can treat getting fooled as a knowledge gap. The module’s story says otherwise: “Getting fooled isn’t about being careless. Smart, careful people get caught when they’re rushed.” Phishing aims at feelings, not knowledge.</p>
-<p class="tl-body">The organization has a second need: proof. The module has to report completion and a score to whatever LMS the client uses.</p>
+<p class="tl-body">The learners are front-line staff who take it between customers, often on a phone. And the organization needs proof: the module has to report completion and a score to whatever LMS the client uses, and LMSs differ in awkward ways.</p>
       </section>
       <section class="cs-part" id="decision" aria-labelledby="decision-h">
         <p class="cs-part__num" aria-hidden="true">02</p>
         <h2 class="tl-h2" id="decision-h">The decision</h2>
         <p class="tl-body">Ten minutes in four parts: a short story, five tells, a practice inbox, then a check.</p>
-<ul class="prose-list"><li><strong>SCORM 1.2,</strong> because nearly any LMS can track it. The pass mark is 80%, taken from the LMS when it sets one.</li><li><strong>Practice in a mail app, not on slides.</strong> Learners open eight emails, check the sender and the links, then choose Mark safe or Report phishing. Each answer explains which tells were there and which checked out.</li><li><strong>Real-feeling, never real.</strong> Every address uses reserved domains like <code>.example</code> and <code>.test</code>, and the credit union is fictional.</li><li><strong>A strict LMS stand-in.</strong> Rather than trust one LMS to be forgiving, the repo includes a harness that checks every call against the SCORM 1.2 data model and returns the standard error codes.</li></ul>
+<ul class="prose-list"><li><strong>SCORM 1.2,</strong> because nearly any LMS can track it. The pass mark is 80%, taken from the LMS when it sets one.</li><li><strong>Practice in a mail app, not on slides.</strong> Learners open eight emails, check the sender and the links, then choose Mark safe or Report phishing. Each answer explains which tells were there and which checked out.</li><li><strong>Real-feeling, never real.</strong> Every address uses reserved domains like <code>.example</code> and <code>.test</code>, and the credit union is fictional.</li><li><strong>Test against awkward LMSs, not a forgiving one.</strong> The repo includes a strict LMS stand-in that checks every call against the SCORM 1.2 data model. It can also act slow, launch the course in a popup or an old frameset, keep only 255 characters of saved data, or damage the bookmark before the next launch.</li><li><strong>Nothing leaves the package.</strong> The fonts ship inside the zip and there is no tracking. A test opens the unzipped package in a browser and fails if any request goes outside it.</li></ul>
       </section>
       <section class="cs-part" id="build" aria-labelledby="build-h">
         <p class="cs-part__num" aria-hidden="true">03</p>
         <h2 class="tl-h2" id="build-h">The build</h2>
-        <p class="tl-body">The module has 5 story scenes, 5 tells (sender, urgency, link, attachment and request) plus a recap, 8 practice emails (5 phishing and 3 safe) and a 6-question check. Links can be revealed by hover, keyboard focus or press-and-hold on a phone. The scenes and icons are hand-drawn SVG.</p>
-<p class="tl-body">Under the hood it bookmarks the exact screen or email, saves progress after every screen and answer, records each inbox decision and check answer as an interaction, and keeps its saved data within the 4,096-character limit, with a smaller fallback if it would go over. The upload zip is 14 files and 72.6 KB, and rebuilding it without changes produces the same bytes. Outside an LMS it runs in a clearly marked preview mode.</p>
+        <p class="tl-body">The module has an opening screen with the time and four goals, 5 story scenes, 5 tells (sender, urgency, link, attachment and request) plus a recap, 8 practice emails (5 phishing and 3 safe), a 6-question check with retakes, and a finished screen with a printable “When you spot a phish” card. Links can be revealed by hover, keyboard focus or press-and-hold on a phone. The scenes and icons are hand-drawn SVG.</p>
+<p class="tl-body">Under the hood it bookmarks the exact screen or email in a compact, checksummed code of 80 characters at most. It sends only values that changed: answers and finished parts are saved at once, and other moves are batched within 4 seconds. If the LMS stops accepting saves, the learner sees a warning in words and the module retries every 10 seconds. Review and browse launches open every part and record nothing. Each inbox decision and check answer is recorded as an interaction.</p>
+<p class="tl-body">A guide for training managers (<code>manager.html</code>) covers checking it before you assign it, the LMS settings, reading the results, and a 5-minute team huddle. The upload zip is 20 files and 455.6 KB, most of it the two fonts, and rebuilding it gives the same bytes. The footer says Version 1.0.</p>
         <h3 class="tl-h4 cs-sub">What was hard</h3>
-        <p class="tl-body">SCORM’s edge cases. A learner who quits halfway must come back to the same email. A passed status must never be downgraded on a later visit. Nothing may be sent after the course says it has finished. The saved data must fit in 4,096 characters. The end-to-end test checks the first three, confirms a real save stays within 4,096 characters, and confirms the harness rejects anything longer.</p>
+        <p class="tl-body">SCORM’s edge cases. A learner who quits halfway must come back to the same email. A pass must never be downgraded on a later visit. Nothing may be sent after the course says it has finished. And the saved place must survive an LMS that keeps only 255 characters, or hands the bookmark back damaged. Then the module rebuilds what it can from the last location, status and score, and tells the learner.</p>
         <h3 class="tl-h4 cs-sub">What failed first</h3>
-        <p class="tl-body">Nothing is recorded yet. Milestone 1 is a single commit, and the repo does not log what was tried and dropped. This section will be filled in at the milestone 3 refresh.</p>
+        <p class="tl-body">The first bookmark was too big for some LMSs. Milestone 1 saved progress as JSON and kept it under SCORM 1.2’s 4,096-character limit, but some LMSs keep only 255 characters. Milestone 2 replaced it with the compact, checksummed format, and milestone 1 bookmarks still load.</p>
+<p class="tl-body">A fresh-eyes review at milestone 3, played as a busy learner on a small phone, found two more:</p>
+<ul class="prose-list"><li>On a 360 × 640 phone, the Start button sat below the goals and the list of parts, off the first screen. It now comes straight after the time and the pass mark.</li><li>The inbox told everyone to “rest your pointer on links (or press and hold on a phone)”. Now touch screens are told to press and hold, and mouse users to rest the pointer.</li></ul>
+<p class="tl-body">The test harness had a bug of its own too: a quick relaunch could hide the course. That was fixed in milestone 3.</p>
       </section>
       <section class="cs-part" id="result" aria-labelledby="result-h">
         <p class="cs-part__num" aria-hidden="true">04</p>
         <h2 class="tl-h2" id="result-h">The result</h2>
-        <dl class="stats"><div class="stat"><dt class="stat__label">end-to-end SCORM checks pass</dt><dd class="stat__value">29/29</dd></div><div class="stat"><dt class="stat__label"><code>LMSSetValue</code> calls in the test, with 0 errors</dt><dd class="stat__value">279</dd></div><div class="stat"><dt class="stat__label">brand and accessibility checks pass</dt><dd class="stat__value">61/61</dd></div></dl>
-        <p class="tl-body">On main today, <code>npm test</code> passes 29 checks through the strict harness. The test plays the story and tells, does half the inbox, closes, relaunches and resumes, fails the check at 67%, retakes and passes at 83%, then saves and exits. Across three sessions it makes 279 <code>LMSSetValue</code> calls, and every call returns without error. The brand check passes 61 of 61, covering 16 module screens and the harness page at 2 widths.</p>
-<p class="tl-body">Still to come: it has not been tried in a real LMS, and main has no test plan or share preview tags yet. No learners have taken it.</p>
+        <dl class="stats"><div class="stat"><dt class="stat__label">checks pass in 6 test suites</dt><dd class="stat__value">100/100</dd></div><div class="stat"><dt class="stat__label">brand and accessibility checks pass</dt><dd class="stat__value">63/63</dd></div><div class="stat"><dt class="stat__label">characters at most in the saved bookmark, so it fits a 255-character LMS</dt><dd class="stat__value">80</dd></div></dl>
+        <p class="tl-body">At version 1.0, <code>npm test</code> runs six suites and passes all 100 checks: the bookmark, the package, the full journey through the strict harness, five awkward-LMS setups, a second full journey against the open-source scorm-again library, and edge cases. The brand check passes 63 of 63: 27 contrast pairings, plus 16 module screens, the harness and the manager guide at 2 widths.</p>
+<p class="tl-body">In SCORM Cloud, a widely used reference LMS, the zip passed the manifest check. After Save and exit, it resumed with “Welcome back”.</p>
+<p class="tl-body"><strong>Not done yet:</strong> the hand checks on real phones and with real screen readers. The automatic checks use Chromium only, and it is tested against SCORM 1.2 only. No learners have taken it.</p>
         <h3 class="tl-h4 cs-sub">What I would measure in a pilot</h3>
-        <p class="tl-body">The repo does not name pilot measures yet. First I would load the package into a real LMS and confirm status, score and bookmarks behave as they do in the harness. Then, with one team of front-line staff, I would measure:</p>
-<ul class="prose-list"><li>time to complete, against the 10-minute design,</li><li>first-try pass rate against the 80% mark,</li><li>which practice emails are missed most, which SCORM already records as interactions,</li><li>and, if the client runs simulated phishing emails, the report rate before and after.</li></ul>
+        <p class="tl-body">The manager guide already says how to read the results: start with passed or failed, then look for the practice email or question that many people get wrong, and make it the topic of the next huddle. Before a pilot, I would run the hand checks in the test plan in the client’s own LMS, on a real iPhone and Android phone, and with NVDA and VoiceOver. Then, with one team of front-line staff, I would measure:</p>
+<ul class="prose-list"><li>time to complete, against the 10-minute design,</li><li>first-try pass rate against the 80% mark, and how many pass on a retake,</li><li>which practice emails and questions are missed most, from the interaction report,</li><li>and, if the client runs simulated phishing emails, the report rate before and after.</li></ul>
       </section>
     </div>
   </div>

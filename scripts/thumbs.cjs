@@ -73,6 +73,10 @@ async function capture(browser, url, frame) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, reducedMotion: frame.reducedMotion ? "reduce" : "no-preference", isMobile: frame.viewport === "phone", hasTouch: frame.viewport === "phone", serviceWorkers: "block" });
   const page = await ctx.newPage();
   if (frame.init) await page.addInitScript(frame.init);
+  // Never let a screenshot reach a live AI Worker: it would spend the build's
+  // real budget. Builds with a Worker are shot in their Demo mode instead.
+  const workerCalls = [];
+  await page.route(/^https?:\/\/[^/]*\.workers\.dev\//, (r) => { workerCalls.push(r.request().url()); return r.abort(); });
   const outside = new Set();
   page.on("request", (r) => { const u = new URL(r.url()); if (!["127.0.0.1", "localhost"].includes(u.hostname) && !u.protocol.startsWith("data")) outside.add(u.hostname); });
   await page.goto(url + (frame.path || ""), { waitUntil: "networkidle" });
@@ -81,6 +85,7 @@ async function capture(browser, url, frame) {
   await page.waitForTimeout(frame.settle ?? 800);
   const buf = await page.screenshot({ type: "png" });
   await ctx.close();
+  if (workerCalls.length) throw new Error(`the shot tried to call a live Worker (${workerCalls[0]}); use the build's Demo mode in the shot path`);
   if (outside.size) console.log(`    note: the build itself requested ${[...outside].join(", ")}`);
   return buf;
 }

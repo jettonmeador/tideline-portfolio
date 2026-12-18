@@ -64,13 +64,22 @@
     "licenseFiles": []
   },
   "spot-the-phish": {
-    "commit": "d398f6f",
+    "commit": "6ca9c82",
     "creditsFile": null,
     "credits": null,
-    "licenseFiles": []
+    "licenseFiles": [
+      {
+        "path": "assets/fonts/OFL-Fraunces.txt",
+        "url": "https://github.com/jettonmeador/tideline-spot-the-phish/blob/6ca9c82/assets/fonts/OFL-Fraunces.txt"
+      },
+      {
+        "path": "assets/fonts/OFL-Inter.txt",
+        "url": "https://github.com/jettonmeador/tideline-spot-the-phish/blob/6ca9c82/assets/fonts/OFL-Inter.txt"
+      }
+    ]
   },
   "study-buddy": {
-    "commit": "c42ba3e",
+    "commit": "43db775",
     "creditsFile": null,
     "credits": null,
     "licenseFiles": []
