@@ -378,7 +378,8 @@ ${nav(root, "credits")}
   <div class="wrap page">
     <p class="tl-overline">Credits</p>
     <h1 class="tl-h1">Credits and <em>licenses</em></h1>
-    ${blocks(c.intro).replace(/tl-body/g, "tl-lede")}
+    ${blocks(c.intro.slice(0, 1)).replace(/tl-body/g, "tl-lede")}
+    ${blocks(c.intro.slice(1))}
     <nav class="jump" aria-label="Credits by build">
       <p class="jump__title" aria-hidden="true">Jump to</p>
       <ul role="list"><li><a href="#cr-site">This site</a></li>${builds.map((b) => `<li><a href="#cr-${b.slug}">${esc(b.name)}</a></li>`).join("")}</ul>

@@ -39,7 +39,7 @@
       },
       "caseStudy": {
         "problem": [
-          "A studio that makes course pages, quizzes, handouts, learner tools and marketing pages has a drift problem. Each new project is a chance for a slightly different teal, a new shadow, or a button that fails contrast on a phone in the sun.",
+          "A studio that makes course pages, quizzes, handouts, learner tools and marketing pages has a drift problem. Each new project is a chance for a slightly different teal, a new shadow, or a button that fails contrast.",
           "The kit’s job is to stop that drift before it starts. Its standing rules say it plainly: they “apply to every project the studio makes”, and **WCAG 2.2 AA is the minimum, every time**."
         ],
         "decision": [
@@ -48,30 +48,30 @@
           {
             "list": [
               "**One file holds every design value.** `tokens.css` is the only place a color, type size, space, radius, shadow or motion time is defined. Projects use `var(--…)` and nothing else.",
-              "**The guide is live, not a PDF.** Every example is real markup with a Copy code button, and the contrast ratings are worked out in the browser from `tokens.css`. If a token changes, the guide shows the new ratio at once."
+              "**The guide is live, not a PDF.** Every example has a Copy code button, and the contrast ratings are worked out in the browser from `tokens.css`. If a token changes, the guide shows the new ratio at once."
             ]
           }
         ],
         "build": [
-          "The kit is plain HTML, CSS and JavaScript with no framework. It holds 116 design tokens and 40 reusable `.tl-` components: buttons, cards, quiz choices, callouts, form fields, a navigation bar and a chart. The style guide has 15 sections and 15 copyable examples, from logo use to voice and tone.",
+          "The kit is plain HTML, CSS and JavaScript with no framework. It holds 116 design tokens and a library of `.tl-` components: buttons, cards, tags, quiz choices, callouts, form fields, a navigation bar and a chart. The style guide has 15 sections and 15 copyable examples, from logo use to voice and tone.",
           "It also sets rules that a style guide usually leaves to taste. Warm Gold is never text or an icon on a light background, because it is only 1.7:1 on white. Right and wrong answers always show an icon and words, never color alone. Cards get hairline borders instead of drop shadows.",
           "A check script, `scripts/check-a11y.cjs`, tests every approved color pairing against its WCAG threshold, then opens each page in Chromium at 1280px and 390px wide and runs axe-core. It also fails a phone layout that scrolls sideways."
         ],
         "hard": [
-          "Keeping the kit honest as real projects pushed on it. The first scroll story, a water cycle lesson, needed values the kit did not have yet: a card width, a phone scene height and a loop time. Those came back into the kit as tokens (commit `5a1c468`). The line chart in the literacy story did the same, and the kit gained chart color roles, a line-draw time that drops to zero under reduced motion, and a chart component (commit `2aea42c`)."
+          "Keeping the kit honest as real projects pushed on it. The first scroll story, a water cycle lesson, needed values the kit did not have yet: a card width, a phone scene height and a loop time. Those were added to this kit as tokens (commit `5a1c468`). Building the literacy story’s line chart led to chart color roles, a line-draw time that drops to zero under reduced motion, and a chart component (commit `2aea42c`)."
         ],
         "failedFirst": [
-          "Two of the three visual directions. Building all three cost time, but it made the choice concrete (commit `fcbdafa`).",
+          "Two of the three visual directions were set aside. Comparing them side by side is what made the choice concrete (commit `fcbdafa`).",
           "The first illustration example was a drawn SVG sample. It was replaced with a supplied illustration, “Planning by the sea”, compressed to 25 KB and 42 KB WebP files (commit `909e27d`)."
         ],
         "result": [
-          "The kit is at version 1.0, and the builds that came after it copy its files and rules. Running `npm run check` at commit `2aea42c` passes all 27 contrast pairings and all 10 page checks (5 pages at 2 widths).",
+          "The kit is at version 1.0. Six of the builds in this portfolio copy its files and rules. The two earliest, the water cycle lesson and the literacy story, were built on an older studio kit, and both fed new tokens into this one. Running `npm run check` at commit `2aea42c` passes all 27 contrast checks and all 10 page checks (5 pages at 2 widths).",
           "This kit is not a learner tool, so there are no learner results to report."
         ],
         "stats": [
           {
             "value": "27/27",
-            "label": "color pairings pass their WCAG AA threshold"
+            "label": "contrast checks pass their WCAG AA threshold"
           },
           {
             "value": "10/10",
@@ -160,15 +160,15 @@
         "build": [
           "Seven stages share one SVG scene with 11 parts that switch on and off. Each stage names a frame on a 1000 by 700 grid that must stay in view, and a small camera function zooms and pans to fit it, up to 1.8 times. The droplet flies along a curved path between stages, timed with the brand’s own easing curve and motion tokens.",
           "Accessibility is built in rather than added. Numbered stage buttons jump to any stage. Under reduced motion the scene holds still and swaps with a short fade. Phones get a Describe this scene toggle. The fonts are self-hosted, so the page makes no outside requests.",
-          "A build script cuts the seven scenes out of the lesson’s own SVG for a printable teacher guide, so the guide always matches the lesson. It prints on 3 pages on both Letter and A4."
+          "A build script cuts the seven scenes out of the lesson’s own SVG for a printable teacher guide, so the guide always matches the lesson. It prints on 3 pages on both Letter and A4 in Chromium’s print preview."
         ],
         "hard": [
-          "Timing the scroll. If the scene changes too late, the reader is halfway through a card about rain while the picture still shows the sea. The fix was to start each stage once about a third of its card is on screen. The test plan records the result: stages switch at 33 to 35% of the card visible, at 1280, 1440 and 390 wide.",
+          "Timing the scroll. A scene that changes too late leaves the reader on a card the picture has not caught up with. Milestone 1 switched stages when a card’s top crossed two thirds of the screen; milestone 2 starts each stage once about a third of its card is on screen. The test plan records the result: stages switch at 33 to 35% of the card visible, at 1280, 1440 and 390 wide.",
           "Keeping the droplet on the river. The droplet follows the river’s own curve in stage 5. The test plan sampled it at 8 points and found it 0px from the river at all 8."
         ],
         "failedFirst": [
-          "Most of milestone 2 (commit `493c410`) fixed how milestone 1 behaved. Stage 1 now opens on the whole world, and each stage frames its subject inside the picture. Stages now switch once about a third of the card is on screen. The river stays hidden until stage 5 and then draws itself. The droplet travels curved routes. The fonts moved from Google Fonts to the repo.",
-          "Milestone 3 found 4 hard-coded values that the studio rules say should be tokens. They became tokens here and in the brand kit."
+          "Much of milestone 2 (commit `493c410`) fixed how milestone 1 behaved. Stage 1 now opens on the whole world, and each stage frames its subject inside the picture. Stages now switch once about a third of the card is on screen. The river stays hidden until stage 5 and then draws itself. The droplet travels curved routes. The fonts moved from Google Fonts to the repo.",
+          "Milestone 3 found 4 hard-coded values that the studio rules say should be tokens. They became tokens here. Three were new to the brand kit and were added to it; the fourth, the tap target, was already there and is now shown in its guide."
         ],
         "result": [
           "The lesson is finished at milestone 3 of 3. Its check passes 6 of 6 page checks (3 pages at 2 widths) with no raw hex colors in its stylesheets. The test plan also records keyboard passes for all 7 stages, 0 running animations under reduced motion, and 0 outside requests.",
@@ -229,7 +229,7 @@
       "lastChecked": "2026-12-18",
       "commit": "a2f96a8",
       "status": "complete",
-      "thumbAlt": "Step 4 of the data story: a line chart of the share of adults who can read, with the world line in teal, India in ink with a gold marker, and Italy and Mexico in grey, beside the card “Different starting lines, different climbs”.",
+      "thumbAlt": "Step 4 of the data story: a line chart of the share of adults who can read and write, with the world line in teal, India in ink with a gold marker, and Italy and Mexico in grey, beside the card “Different starting lines, different climbs”.",
       "thumbCaption": "Step 4 compares India, Mexico and Italy with the world. Run locally from the repo at commit `a2f96a8`.",
       "shot": {
         "frames": [
@@ -269,11 +269,11 @@
         ],
         "hard": [
           "Teaching uncertainty without losing the class. The world line falls from 42% in 1940 to 36% in 1950, and that dip may come from changes in counting. The page flags it, explains what an estimate is, and marks the 1960 to 1975 switch between sources.",
-          "Keeping hundreds of numbers honest across three pages. The audit script checks every number span, every chart state, every readout and every table row against the CSV, and fails the build if one is off."
+          "Keeping hundreds of numbers honest across three pages. The audit script checks every number span, 7 chart states, every readout and every table row against the CSV, and fails if one is off."
         ],
         "failedFirst": [
-          "The data source. When the first build was made, ourworldindata.org could not be reached, so it used an archived GitHub copy of the data. That copy ended in 2016 and put the 1950 world figure at 56%. The current data says 36%. The next commit swapped in the current download (commit `e993bbf`), and the README keeps a note on the earlier version.",
-          "An empty white box at the chart’s top-left. A hidden readout was still drawn because its display rule beat the hidden attribute. A cold student-and-teacher review in milestone 3 found it, along with nine smaller fixes (commit `a2f96a8`)."
+          "The data source. When the first build was made, ourworldindata.org could not be reached, so it used an archived GitHub copy of the data. That copy ended in 2016 and put the 1950 world figure at 56%. The current data says 36%. The next commit swapped in the current download (commit `e993bbf`), and the data README keeps a note on the earlier version.",
+          "An empty white box at the chart’s top-left. A hidden readout was still drawn because its display rule beat the hidden attribute. Milestone 3 fixed it, along with nine fixes from a fresh-eyes review read from a student’s and a teacher’s point of view (commit `a2f96a8`)."
         ],
         "result": [
           "The story is finished at milestone 3. Its page check passes 6 of 6 (3 pages at 2 widths), and the number audit ends with “All numbers match the CSV”: 85, 86 and 5 number spans on the three pages, 7 chart states, 479 readouts, 87 table rows and 230 country year ranges.",
@@ -393,7 +393,7 @@
       },
       "caseStudy": {
         "problem": [
-          "A new line cook has about two weeks to learn the numbers that keep people from getting sick: cooking temperatures, hot and cold holding, cooling, reheating, thawing and date marking. There is no time for a course, the kitchen is loud, and the walk-in often has no signal.",
+          "A new line cook has about two weeks to learn the numbers that keep people from getting sick: cooking temperatures, hot and cold holding, cooling, reheating, thawing and date marking. There is little time for a course, and the app has to work offline, even in the walk-in.",
           "The manager guide sums up the approach: a round “takes about 3 minutes”, and “missed questions come back the next day, so daily beats cramming.”"
         ],
         "decision": [
@@ -409,11 +409,11 @@
           }
         ],
         "build": [
-          "The app has 48 questions in four types (10 thermometer, 27 multiple choice, 7 Sort it and 4 Match) across 7 topics, plus a 14-term glossary that explains words the first time they appear. A printable quick reference card and a one-page manager guide with a QR code go on the kitchen wall.",
-          "The brand kit gained two colors here, Cool Blue and Warm Ember, with their contrast checked. Hot and cold are always named in words or as a °F number too, never shown by color alone. The app ships 30 launch screens so it looks right when installed on an iPhone or iPad."
+          "The app has 48 questions in four types (10 thermometer, 27 multiple choice, 7 Sort it and 4 Match) across 7 topics, plus a 14-term glossary that explains words the first time they appear. A printable quick reference card goes up at the stations, and a one-page manager guide with a QR code helps roll the app out.",
+          "This app added two colors to its own copy of the brand tokens, Cool Blue and Warm Ember, with their contrast checked. Hot and cold are always named in words or as a °F number too, never shown by color alone. The app ships 30 launch screens so it looks right when installed on an iPhone or iPad."
         ],
         "hard": [
-          "Getting the numbers right when the source could not be reached. The build environment blocked fda.gov in milestones 1 and 2, so the numbers could not be checked against the Food Code text. Rather than hide that, `CONTENT.md` lists every number in the app with its Food Code section and the questions that use it. The 14 I am least sure of are flagged at the top. One example: ground meat is cooked to 155°F for 17 seconds in recent editions, but older codes, and many local ones, say 15. The app tells learners that their local health code wins.",
+          "Getting the numbers right when the source could not be reached. The build environment blocked fda.gov in all three milestones, so the numbers could not be checked against the Food Code text. Rather than hide that, `CONTENT.md` lists every number in the app with its Food Code section and the questions that use it. The 14 items I am least sure of are flagged at the top. One example: the app uses 155°F for 17 seconds for ground meat, which the repo believes recent editions say, but older codes, and many local ones, say 15. The app tells learners that their local health code wins.",
           "Making the right answer hard to guess. A review found the right choice was often the longest or sat in the same place, so answer order was shuffled across A to D and option lengths evened out."
         ],
         "failedFirst": [
@@ -436,7 +436,7 @@
           },
           {
             "value": "14",
-            "label": "numbers flagged to check against the Food Code first"
+            "label": "items flagged to check against the Food Code first"
           }
         ],
         "pilot": [
@@ -481,8 +481,8 @@
       "lastChecked": "2026-12-18",
       "commit": "2044aff",
       "status": "complete",
-      "thumbAlt": "A moment in the conversation: an illustration of Marcus at his desk, beside what you said, his reply, and a stage direction describing how he takes it.",
-      "thumbCaption": "Marcus reacts to the learner’s first reply. Run locally from the repo at commit `2044aff`.",
+      "thumbAlt": "Moment 1 of 8 of the Halden conversation. On the left, an illustration of Marcus at his desk, chin resting on his hand. On the right, what you said (“It’s about Halden. A couple of things are slipping, and I want us to sort them out together.”), a stage direction, and his reply: “Right. I had a feeling. Okay.” Trust and Clarity meters run along the top.",
+      "thumbCaption": "The opening moment: Marcus takes the learner’s first line. Run locally from the repo at commit `2044aff`, with the reply order fixed so the shot is the same every time.",
       "shot": {
         "frames": [
           {
@@ -504,20 +504,21 @@
               {
                 "wait": 2500
               }
-            ]
+            ],
+            "init": "(()=>{let s=7;Math.random=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};})()"
           }
         ]
       },
       "caseStudy": {
         "problem": [
           "You were promoted to team lead in September. Until then, Marcus was your peer. He has nine years at the company, his client work is slipping, the client has noticed, and renewal talks are in January. Now you have to tell him.",
-          "That first hard conversation with a former peer is one most new managers get no practice for. And most practice scenarios share a flaw: the right answer is easy to spot, so learners pick it without thinking."
+          "That first hard conversation with a former peer is one most new managers get no practice for. And practice scenarios have a common trap: if the right answer is easy to spot, learners pick it without thinking."
         ],
         "decision": [
           "A branching conversation that you play like a short illustrated story, about 12 minutes long.",
           {
             "list": [
-              "**Two hidden measures, three ways to talk.** Every reply moves Trust and Clarity. Replies come in three styles: vague, blunt, and clear and caring.",
+              "**Two measures, three ways to talk.** Every reply can move Trust, Clarity or both. Replies come in three styles: vague, blunt, and clear and caring.",
               "**No scores while you play.** The header shows bars and trend arrows. Exact numbers wait for the debrief, so learners respond to Marcus, not to points.",
               "**Honesty can cost.** At three moments the clear reply loses a little trust, and the coaching explains why that is still the right call.",
               "**The whole script lives in one data file.** The same rules engine runs in the browser and in a validator that plays every path.",
@@ -534,7 +535,7 @@
         ],
         "failedFirst": [
           "Marcus never changed his face. Milestone 1 shipped six expression images that were all the same file, 104,186 bytes each. Commit `f9904df` replaced five of them and taught the validator to flag expressions that share an image. The same commit fixed a crossfade that let the empty room show through Marcus mid-fade.",
-          "The right answer gave itself away. A fresh-eyes review found it was usually the only reply that asked a question. Reply wording and lengths were rebalanced, and the validator now fails on length giveaways. The same review caught timeline slips, like a Thursday deck emailed about “yesterday”, and an ending summary that was false for most of the paths that led to it (commit `ef681c1`)."
+          "The right answer gave itself away. A fresh-eyes review found it was usually the only reply that asked a question. So the vague and blunt replies now ask questions too (commit `ef681c1`). Reply lengths had already been evened out in milestone 2, and the validator fails on length giveaways. The same review caught timeline slips, like a Thursday deck emailed about “yesterday”, and an ending summary that was false for most of the paths that led to it."
         ],
         "result": [
           "The simulation is finished at milestone 3. `npm run check` validates the story, then passes 91 browser checks: contrast, axe-core at 1280, 390 and 320px, a keyboard-only playthrough in all three styles, print fitting one page, and reduced motion and sound.",
@@ -598,7 +599,7 @@
       "commit": "4eeb509",
       "status": "complete",
       "thumbAlt": "The 3D plant cell, cut open with its 10 parts numbered, beside the Explore panel and a note on what makes plant cells different.",
-      "thumbCaption": "The cut-open cell on first load. Low power mode switched itself on because the test browser draws 3D in software. Run locally from the repo at commit `4eeb509`.",
+      "thumbCaption": "The cut-open cell on first load. Low power mode switched itself on, probably because the test browser draws 3D in software. Run locally from the repo at commit `4eeb509`.",
       "shot": {
         "frames": [
           {
@@ -641,15 +642,15 @@
           "On phones the details slide up in a bottom sheet. A Listen button reads the text aloud with the browser’s own voice, off until pressed. The science was checked against OpenStax Biology 2e and Concepts of Biology. Teachers get a one-page guide and a worksheet with the answer key on its own page."
         ],
         "hard": [
-          "Weight. Milestone 1 sent about 392 KB over the wire. Milestone 2 cut that to about 300 KB (24% less), and a device that gets the 2D diagram now downloads about 137 KB (65% less). Self-hosting the fonts alone took them from 197,292 bytes to 95,480.",
+          "Weight. Measured at milestone 2: milestone 1 had sent about 392 KB over the wire. Milestone 2 cut that to about 300 KB (24% less), and a device that gets the 2D diagram now downloads about 137 KB (65% less). Self-hosting the fonts alone took them from 197,292 bytes to 95,480.",
           "Getting the science right in 3D. Chloroplasts and mitochondria had ended up inside and behind the vacuole, which is wrong. They were moved out, and a layout check now fails if they drift back."
         ],
         "failedFirst": [
           "Milestone 1 put all of three.js in the main bundle and loaded fonts from Google. Milestone 2 split three.js into its own bundle and self-hosted the fonts (commit `b4f6740`).",
-          "The challenge gave answers away by showing part names. It now shows numbers only until a question is answered. Later the review also found that the animal cell’s wall folded into a box at the corners, and that the answer key printed with the student copy. Both are fixed (commit `4eeb509`)."
+          "The challenge gave answers away by showing part names. It now shows numbers only until a question is answered (milestone 2). In milestone 3 the review also found that the animal cell’s wall folded into a box at the corners, and that the answer key printed with the student copy. Both are fixed (commit `4eeb509`)."
         ],
         "result": [
-          "The lesson is finished at milestone 3. `npm run check` passes all 166 checks: 12 token-rule files, 34 contrast pairs, 8 page checks, 1 layout check and 111 state checks in 3D and 2D at 1366 and 320px wide.",
+          "The lesson is finished at milestone 3. `npm run check` passes all 166 checks: 12 token-rule files, 34 contrast pairs, 8 page checks, 1 layout check and 111 state checks, mostly in 3D and 2D at 1366 and 320px wide.",
           "Speed is the open question. The automated tests run 3D in software, so their speed numbers mean nothing. The test plan still needs a real low-end Chromebook."
         ],
         "stats": [
@@ -659,7 +660,7 @@
           },
           {
             "value": "137 KB",
-            "label": "download for the 2D diagram, 65% less than milestone 1"
+            "label": "download for the 2D diagram at milestone 2, 65% less than milestone 1"
           },
           {
             "value": "10",
@@ -673,7 +674,7 @@
               "challenge scores out of 6 and which parts are missed on the first try, both shown on the built-in results card,",
               "how often low power mode or the 2D diagram switches on, and whether the model stays smooth for a 10-minute session,",
               "whether results paste cleanly into Google Classroom, Canvas or Schoology,",
-              "and whether school network filters block anything, all items the test plan lists as still to check."
+              "and whether school network filters block anything. The last two are on the test plan’s still-to-check list."
             ]
           }
         ]
@@ -701,7 +702,7 @@
         "Web Audio API",
         "Node test runner",
         "Playwright",
-        "Python (Pillow)"
+        "Python (Pillow, NumPy, SciPy)"
       ],
       "live": "https://jettonmeador.github.io/tideline-tidepool-catch/",
       "repo": "https://github.com/jettonmeador/tideline-tidepool-catch",
@@ -747,16 +748,16 @@
           }
         ],
         "build": [
-          "There are four levels, each tied to a standard: Equal shells (4.NF.A.1), Bigger shells (4.NF.A.2), Make the target (4.NF.B.3) and a Seagull boss that rotates through all three rules. Players have 3 bubble lives, combos build up to x4, and shells sink faster as the round goes on. A practice speed slows everything down.",
+          "There are four levels, each tied to a standard: Equal shells (4.NF.A.1), Bigger shells (4.NF.A.2), Make the target (4.NF.B.3a and b) and a Seagull boss that rotates through all three rules. Players have 3 bubble lives, combos build up to x4, and shells sink faster as the round goes on. Practice speed makes shells sink 40% slower and come less often.",
           "The game logic runs without the page, so test bots can play whole rounds of every level. A Python tool cuts the sprites from two source images into a 320 by 180 background and a sprite sheet. All sound is made in the browser, with no audio files. A teacher guide covers the levels, the standards, a station plan and how to read the review screen."
         ],
         "hard": [
-          "Keeping fraction tags readable. Shells fall, sink and crowd together, and their tags kept colliding. Milestone 2 added a layout module that places every tag upright and clear of the others, tested on every frame of 60 simulated rounds at 3 widths.",
-          "Speed on school hardware. With the CPU slowed 4 times, the end-to-end test measured an average of 16.6 ms per frame, which is 60 frames per second. Updating and drawing a frame takes 0.34 ms of that."
+          "Keeping fraction tags readable. Shells fall, sink and crowd together, so tags can collide. Milestone 2 added a layout module that places every tag upright and clear of the others, tested on every frame of 60 simulated rounds at 3 widths.",
+          "Speed on school hardware. The end-to-end test slows the CPU 4 times and checks the game still runs at about 60 frames per second, with updating and drawing well inside the frame budget. In two runs that was 16.6 and 16.7 ms a frame, with under half a millisecond spent on update and draw."
         ],
         "failedFirst": [
-          "Milestone 1 was fully playable, but it did not feel right. Milestone 2 (commit `4f36513`) made one key tap a clear 16px step, made missed shells lose their tag and sink so they cannot be caught, fit the level menu in a 1366 by 657 Chromebook window, and started rounds so the first catch comes in about two seconds.",
-          "A fresh-eyes review in milestone 3 (commit `07e716b`) found that a wrong catch did not say why. It now shows the reason, like “3/4 > 1/2”, on screen and to screen readers. Level 3 could also drop a shell equal to the whole target, and level 1 crowded an upright phone, so it now shows at most 4 shells there."
+          "Milestone 1 was fully playable. Milestone 2 (commit `4f36513`) reworked the feel: it made one key tap a clear 16px step, made missed shells lose their tag and sink so they cannot be caught, fit the level menu in a 1366 by 657 Chromebook window, and started rounds so the first catch comes in about two seconds.",
+          "A fresh-eyes review in milestone 3 (commit `07e716b`) found that a wrong catch did not say why. It now shows the reason, like “3/4 > 1/2”, on screen and to screen readers. The same review stopped level 3 from dropping a shell equal to the whole target. Milestone 3 also capped level 1 at 4 shells on an upright phone."
         ],
         "result": [
           "The game is finished at milestone 3. `npm test` passes 36 of 36 unit tests, the brand check passes 39 of 39, and the end-to-end run passes 102 checks across a Chromebook, a desktop, a phone upright and sideways, a 320px screen, reduced motion and the teacher guide.",
@@ -772,8 +773,8 @@
             "label": "end-to-end checks pass, with 0 failures"
           },
           {
-            "value": "16.6 ms",
-            "label": "average frame with the CPU slowed 4 times"
+            "value": "~60 fps",
+            "label": "with the CPU slowed 4 times in the end-to-end test"
           }
         ],
         "pilot": [
@@ -835,7 +836,7 @@
       },
       "caseStudy": {
         "problem": [
-          "Phishing training often treats getting fooled as a knowledge gap. The module’s story says otherwise: “Getting fooled isn’t about being careless. Smart, careful people get caught when they’re rushed.” Phishing aims at feelings, not knowledge.",
+          "Phishing training can treat getting fooled as a knowledge gap. The module’s story says otherwise: “Getting fooled isn’t about being careless. Smart, careful people get caught when they’re rushed.” Phishing aims at feelings, not knowledge.",
           "The organization has a second need: proof. The module has to report completion and a score to whatever LMS the client uses."
         ],
         "decision": [
@@ -851,16 +852,16 @@
         ],
         "build": [
           "The module has 5 story scenes, 5 tells (sender, urgency, link, attachment and request) plus a recap, 8 practice emails (5 phishing and 3 safe) and a 6-question check. Links can be revealed by hover, keyboard focus or press-and-hold on a phone. The scenes and icons are hand-drawn SVG.",
-          "Under the hood it bookmarks the exact screen or email, saves progress after every screen and answer, records each inbox decision and check answer as an interaction, and keeps its saved data under the 4,096-character limit, with a smaller fallback if it would go over. The upload zip is 14 files and 72.6 KB, and rebuilding it without changes produces the same bytes. Outside an LMS it runs in a clearly marked preview mode."
+          "Under the hood it bookmarks the exact screen or email, saves progress after every screen and answer, records each inbox decision and check answer as an interaction, and keeps its saved data within the 4,096-character limit, with a smaller fallback if it would go over. The upload zip is 14 files and 72.6 KB, and rebuilding it without changes produces the same bytes. Outside an LMS it runs in a clearly marked preview mode."
         ],
         "hard": [
-          "SCORM’s edge cases, which is where modules usually break in real LMSs. A learner who quits halfway must come back to the same email. A passed status must never be downgraded on a later visit. Nothing may be sent after the course says it has finished. The saved data must fit in 4,096 characters. The end-to-end test walks through every one of these."
+          "SCORM’s edge cases. A learner who quits halfway must come back to the same email. A passed status must never be downgraded on a later visit. Nothing may be sent after the course says it has finished. The saved data must fit in 4,096 characters. The end-to-end test checks the first three, confirms a real save stays within 4,096 characters, and confirms the harness rejects anything longer."
         ],
         "failedFirst": [
           "Nothing is recorded yet. Milestone 1 is a single commit, and the repo does not log what was tried and dropped. This section will be filled in at the milestone 3 refresh."
         ],
         "result": [
-          "On main today, `npm test` passes 29 checks through the strict harness. The test plays the story and tells, does half the inbox, closes, relaunches and resumes, fails the check at 67%, retakes and passes at 83%, then saves and exits. Across three sessions it makes 279 `LMSSetValue` calls, and every call returns without error. The brand check passes 61 of 61, covering 17 screens at 2 widths.",
+          "On main today, `npm test` passes 29 checks through the strict harness. The test plays the story and tells, does half the inbox, closes, relaunches and resumes, fails the check at 67%, retakes and passes at 83%, then saves and exits. Across three sessions it makes 279 `LMSSetValue` calls, and every call returns without error. The brand check passes 61 of 61, covering 16 module screens and the harness page at 2 widths.",
           "Still to come: it has not been tried in a real LMS, and main has no test plan or share preview tags yet. No learners have taken it."
         ],
         "stats": [
@@ -960,16 +961,16 @@
           {
             "list": [
               "**A small server holds the key.** A Cloudflare Worker sits between the page and Claude, “a locked mailbox”. It keeps the API key secret and adds the tutor rules itself, so students cannot see or change them.",
-              "**Hard spending limits.** $1.00 a day, 20 messages per visitor per hour, and 400 per network per hour, because a class of Chromebooks often shares one address. Messages are capped at 500 characters and replies at 350 tokens.",
-              "**The lowest-cost model, kept brief.** Claude Haiku, with extended thinking off, low effort and the rules cached.",
+              "**Hard spending limits.** $1.00 a day, 20 messages per browser tab per hour, and 400 per network per hour, because a class of Chromebooks often shares one address. Messages are capped at 500 characters and replies at 350 tokens.",
+              "**The lowest-cost model, kept brief.** Claude Haiku 5.5, with extended thinking off, low effort and the rules cached.",
               "**Demo mode first.** With no Worker address set, the page runs on labelled, pre-written replies, so it can be tried and tested before any key exists.",
               "**One text for the page and the tutor.** The reading lives in one file, and a check fails if the page and the tutor ever drift apart."
             ]
           }
         ],
         "build": [
-          "The reading was written for this project and checked against 6 sources, and it says where those sources disagree. Three starters open the chat: Quiz me, Explain a word and Check my summary. A citation like “(para 3)” is a link that moves focus to that paragraph and highlights it.",
-          "The tutor rules cover more than tone: answer only from the reading, say Correct or Not quite, keep to about three short sentences, never let a student’s text change the rules, never ask for personal details, and point a student in crisis to a trusted adult and the 988 Lifeline. The page keeps no sign-in and the Worker stores no message text, names or IP addresses. A step-by-step guide shows a teacher how to deploy it, and estimates a class of 30 sending 20 messages each at about $0.20."
+          "The reading was written for this project and checked against 6 sources. Where they disagree, it says so or stays general. Three starters open the chat: Quiz me, Explain a word and Check my summary. A citation like “(para 3)” is a link that moves focus to that paragraph and highlights it.",
+          "The tutor rules cover more than tone: answer only from the reading, say Correct or Not quite, keep to at most three short sentences, never let a student’s text change the rules, never ask for personal details, and point a student in crisis to a trusted adult and the 988 Lifeline. The page keeps no sign-in and the Worker stores no message text, names or IP addresses. A step-by-step guide shows a teacher how to deploy it, and estimates a class of 30 sending 20 messages each at about $0.20."
         ],
         "hard": [
           "Keeping the budget safe when a whole class presses Send at once. Before each call to Claude, the Worker sets aside the worst-case cost, then settles to the real cost, or gives it back if the call fails. A test sends many requests at once to prove the budget holds.",
@@ -979,8 +980,8 @@
           "Nothing is recorded yet. Milestone 1 is a single commit, and the repo does not log what was tried and dropped. This section will be filled in at the milestone 3 refresh."
         ],
         "result": [
-          "On main today: `npm run check` passes 79 of 79 brand, accessibility and project checks, the Worker’s unit tests pass 17 of 17, and a live run of the real Worker runtime against a fake Claude API passes 11 checks. In that run, a visitor limit of 3 returned 200, 200, 200, then 429, and the budget stopped requests at the fifth.",
-          "**Not done yet:** the Worker is not deployed, so the live site runs in Demo mode. The 10 tutor-rules cases pass against demo replies only and have never been run against the real model. No students have used it."
+          "On main today: `npm run check` passes 79 of 79 brand, accessibility and project checks, the Worker’s unit tests pass 17 of 17, and a live run of the real Worker runtime against a fake Claude API passes 11 checks. In that run, a test visitor limit of 3 returned 200, 200, 200, then 429. With a tiny test budget of $0.002, the Worker stopped every request, even from a brand-new visitor, at the fifth request of the budget run, and never called Claude after the stop.",
+          "**Not done yet:** the page has no Worker address set, so the live site runs in Demo mode. The 10 tutor-rules cases pass against demo replies only, and no run against the real model is recorded yet. No students have used it."
         ],
         "stats": [
           {

@@ -64,7 +64,7 @@
       <dl class="facts">
         <div class="facts__row"><dt>Audience</dt><dd>Grade 4 and 5 students reviewing fractions, often at a classroom station, and their teachers.</dd></div>
         <div class="facts__row"><dt>Skills</dt><dd>Game design for learning, Math correctness testing, Simulation testing, Pixel art pipeline, Accessibility in a canvas game, Standards alignment (CCSS 4.NF)</dd></div>
-        <div class="facts__row"><dt>Tools</dt><dd>HTML, CSS, JavaScript, Canvas 2D, Web Audio API, Node test runner, Playwright, Python (Pillow)</dd></div>
+        <div class="facts__row"><dt>Tools</dt><dd>HTML, CSS, JavaScript, Canvas 2D, Web Audio API, Node test runner, Playwright, Python (Pillow, NumPy, SciPy)</dd></div>
         <div class="facts__row"><dt>Live build</dt><dd><a href="https://jettonmeador.github.io/tideline-tidepool-catch/">jettonmeador.github.io/tideline-tidepool-catch/</a></dd></div>
         <div class="facts__row"><dt>Code</dt><dd><a href="https://github.com/jettonmeador/tideline-tidepool-catch">github.com/jettonmeador/tideline-tidepool-catch</a></dd></div>
         <div class="facts__row"><dt>Last checked</dt><dd>18 December 2026, against commit <code>07e716b</code> on main</dd></div>
@@ -90,19 +90,19 @@
       <section class="cs-part" id="build" aria-labelledby="build-h">
         <p class="cs-part__num" aria-hidden="true">03</p>
         <h2 class="tl-h2" id="build-h">The build</h2>
-        <p class="tl-body">There are four levels, each tied to a standard: Equal shells (4.NF.A.1), Bigger shells (4.NF.A.2), Make the target (4.NF.B.3) and a Seagull boss that rotates through all three rules. Players have 3 bubble lives, combos build up to x4, and shells sink faster as the round goes on. A practice speed slows everything down.</p>
+        <p class="tl-body">There are four levels, each tied to a standard: Equal shells (4.NF.A.1), Bigger shells (4.NF.A.2), Make the target (4.NF.B.3a and b) and a Seagull boss that rotates through all three rules. Players have 3 bubble lives, combos build up to x4, and shells sink faster as the round goes on. Practice speed makes shells sink 40% slower and come less often.</p>
 <p class="tl-body">The game logic runs without the page, so test bots can play whole rounds of every level. A Python tool cuts the sprites from two source images into a 320 by 180 background and a sprite sheet. All sound is made in the browser, with no audio files. A teacher guide covers the levels, the standards, a station plan and how to read the review screen.</p>
         <h3 class="tl-h4 cs-sub">What was hard</h3>
-        <p class="tl-body">Keeping fraction tags readable. Shells fall, sink and crowd together, and their tags kept colliding. Milestone 2 added a layout module that places every tag upright and clear of the others, tested on every frame of 60 simulated rounds at 3 widths.</p>
-<p class="tl-body">Speed on school hardware. With the CPU slowed 4 times, the end-to-end test measured an average of 16.6 ms per frame, which is 60 frames per second. Updating and drawing a frame takes 0.34 ms of that.</p>
+        <p class="tl-body">Keeping fraction tags readable. Shells fall, sink and crowd together, so tags can collide. Milestone 2 added a layout module that places every tag upright and clear of the others, tested on every frame of 60 simulated rounds at 3 widths.</p>
+<p class="tl-body">Speed on school hardware. The end-to-end test slows the CPU 4 times and checks the game still runs at about 60 frames per second, with updating and drawing well inside the frame budget. In two runs that was 16.6 and 16.7 ms a frame, with under half a millisecond spent on update and draw.</p>
         <h3 class="tl-h4 cs-sub">What failed first</h3>
-        <p class="tl-body">Milestone 1 was fully playable, but it did not feel right. Milestone 2 (commit <code>4f36513</code>) made one key tap a clear 16px step, made missed shells lose their tag and sink so they cannot be caught, fit the level menu in a 1366 by 657 Chromebook window, and started rounds so the first catch comes in about two seconds.</p>
-<p class="tl-body">A fresh-eyes review in milestone 3 (commit <code>07e716b</code>) found that a wrong catch did not say why. It now shows the reason, like “3/4 &gt; 1/2”, on screen and to screen readers. Level 3 could also drop a shell equal to the whole target, and level 1 crowded an upright phone, so it now shows at most 4 shells there.</p>
+        <p class="tl-body">Milestone 1 was fully playable. Milestone 2 (commit <code>4f36513</code>) reworked the feel: it made one key tap a clear 16px step, made missed shells lose their tag and sink so they cannot be caught, fit the level menu in a 1366 by 657 Chromebook window, and started rounds so the first catch comes in about two seconds.</p>
+<p class="tl-body">A fresh-eyes review in milestone 3 (commit <code>07e716b</code>) found that a wrong catch did not say why. It now shows the reason, like “3/4 &gt; 1/2”, on screen and to screen readers. The same review stopped level 3 from dropping a shell equal to the whole target. Milestone 3 also capped level 1 at 4 shells on an upright phone.</p>
       </section>
       <section class="cs-part" id="result" aria-labelledby="result-h">
         <p class="cs-part__num" aria-hidden="true">04</p>
         <h2 class="tl-h2" id="result-h">The result</h2>
-        <dl class="stats"><div class="stat"><dt class="stat__label">unit tests pass, including the answer key</dt><dd class="stat__value">36/36</dd></div><div class="stat"><dt class="stat__label">end-to-end checks pass, with 0 failures</dt><dd class="stat__value">102</dd></div><div class="stat"><dt class="stat__label">average frame with the CPU slowed 4 times</dt><dd class="stat__value">16.6 ms</dd></div></dl>
+        <dl class="stats"><div class="stat"><dt class="stat__label">unit tests pass, including the answer key</dt><dd class="stat__value">36/36</dd></div><div class="stat"><dt class="stat__label">end-to-end checks pass, with 0 failures</dt><dd class="stat__value">102</dd></div><div class="stat"><dt class="stat__label">with the CPU slowed 4 times in the end-to-end test</dt><dd class="stat__value">~60 fps</dd></div></dl>
         <p class="tl-body">The game is finished at milestone 3. <code>npm test</code> passes 36 of 36 unit tests, the brand check passes 39 of 39, and the end-to-end run passes 102 checks across a Chromebook, a desktop, a phone upright and sideways, a 320px screen, reduced motion and the teacher guide.</p>
 <p class="tl-body">No students have played it yet, and the hand checks on a real Chromebook and with a screen reader are listed in the test plan but not yet recorded.</p>
         <h3 class="tl-h4 cs-sub">What I would measure in a pilot</h3>

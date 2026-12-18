@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jettonmeador.github.io/tideline-portfolio/assets/share/literacy-story.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Two centuries of learning to read: Step 4 of the data story: a line chart of the share of adults who can read, with the world line in teal, India in ink with a gold marker, and Italy and Mexico in grey, beside the card “Different starting lines, different climbs”.">
+<meta property="og:image:alt" content="Two centuries of learning to read: Step 4 of the data story: a line chart of the share of adults who can read and write, with the world line in teal, India in ink with a gold marker, and Italy and Mexico in grey, beside the card “Different starting lines, different climbs”.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
@@ -56,7 +56,7 @@
     </div>
   </header>
   <figure class="wrap cs-shot">
-    <img class="" src="../../assets/thumbs/literacy-story-960.webp" srcset="../../assets/thumbs/literacy-story-640.webp 640w, ../../assets/thumbs/literacy-story-960.webp 960w, ../../assets/thumbs/literacy-story-1280.webp 1280w" sizes="(min-width: 1140px) 1080px, 94vw" width="1280" height="800" alt="Step 4 of the data story: a line chart of the share of adults who can read, with the world line in teal, India in ink with a gold marker, and Italy and Mexico in grey, beside the card “Different starting lines, different climbs”." fetchpriority="high" decoding="async">
+    <img class="" src="../../assets/thumbs/literacy-story-960.webp" srcset="../../assets/thumbs/literacy-story-640.webp 640w, ../../assets/thumbs/literacy-story-960.webp 960w, ../../assets/thumbs/literacy-story-1280.webp 1280w" sizes="(min-width: 1140px) 1080px, 94vw" width="1280" height="800" alt="Step 4 of the data story: a line chart of the share of adults who can read and write, with the world line in teal, India in ink with a gold marker, and Italy and Mexico in grey, beside the card “Different starting lines, different climbs”." fetchpriority="high" decoding="async">
     <figcaption class="tl-caption">Step 4 compares India, Mexico and Italy with the world. Run locally from the repo at commit <code>a2f96a8</code>.</figcaption>
   </figure>
   <div class="wrap cs-body">
@@ -94,10 +94,10 @@
 <p class="tl-body">Around the story sits a full lesson kit: learning goals, a discussion question for each step, a group activity with four preset country comparisons, a printable four-part worksheet with an answer key, and a pilot plan for a 50-minute class. Comparisons can be shared as a link.</p>
         <h3 class="tl-h4 cs-sub">What was hard</h3>
         <p class="tl-body">Teaching uncertainty without losing the class. The world line falls from 42% in 1940 to 36% in 1950, and that dip may come from changes in counting. The page flags it, explains what an estimate is, and marks the 1960 to 1975 switch between sources.</p>
-<p class="tl-body">Keeping hundreds of numbers honest across three pages. The audit script checks every number span, every chart state, every readout and every table row against the CSV, and fails the build if one is off.</p>
+<p class="tl-body">Keeping hundreds of numbers honest across three pages. The audit script checks every number span, 7 chart states, every readout and every table row against the CSV, and fails if one is off.</p>
         <h3 class="tl-h4 cs-sub">What failed first</h3>
-        <p class="tl-body">The data source. When the first build was made, ourworldindata.org could not be reached, so it used an archived GitHub copy of the data. That copy ended in 2016 and put the 1950 world figure at 56%. The current data says 36%. The next commit swapped in the current download (commit <code>e993bbf</code>), and the README keeps a note on the earlier version.</p>
-<p class="tl-body">An empty white box at the chart’s top-left. A hidden readout was still drawn because its display rule beat the hidden attribute. A cold student-and-teacher review in milestone 3 found it, along with nine smaller fixes (commit <code>a2f96a8</code>).</p>
+        <p class="tl-body">The data source. When the first build was made, ourworldindata.org could not be reached, so it used an archived GitHub copy of the data. That copy ended in 2016 and put the 1950 world figure at 56%. The current data says 36%. The next commit swapped in the current download (commit <code>e993bbf</code>), and the data README keeps a note on the earlier version.</p>
+<p class="tl-body">An empty white box at the chart’s top-left. A hidden readout was still drawn because its display rule beat the hidden attribute. Milestone 3 fixed it, along with nine fixes from a fresh-eyes review read from a student’s and a teacher’s point of view (commit <code>a2f96a8</code>).</p>
       </section>
       <section class="cs-part" id="result" aria-labelledby="result-h">
         <p class="cs-part__num" aria-hidden="true">04</p>

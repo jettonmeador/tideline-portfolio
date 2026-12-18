@@ -46,6 +46,36 @@ Two things to know for that day:
   actually keeps pages out of search. On go-live day, submit `sitemap.xml` in
   Google Search Console, or move the site to its own domain.
 
+## Hand-off: before this goes in front of people
+
+Open items, most important first. None of them can be fixed from this repo
+alone.
+
+1. **Turn on GitHub Pages** for this repo (Settings, Pages, deploy from the
+   `main` branch, root folder). The site expects to live at
+   `https://jettonmeador.github.io/tideline-portfolio/`; if it moves, change
+   `siteUrl` and `basePath` in `site.config.json` and rebuild.
+2. **Open every live build once on a phone.** The live sites were never
+   visited while this was built (by request), so `npm run links` checks that
+   their addresses match the repos but does not fetch them. Run
+   `npm run links -- --live` from a normal network to fetch them.
+3. **Add who made the art** where the repos do not say: the Marcus
+   illustrations (feedback sim), the tide pool source art, and the
+   “Planning by the sea” illustration (brand kit). Then update
+   `credits.json`.
+4. **Add a license to each build repo** (and a `CREDITS.md` if you like;
+   `npm run credits` picks it up). Today the code is public but not licensed
+   for reuse, and the Credits page says so.
+5. **Food Safety Coach:** have a food safety professional tick the numbers in
+   its `CONTENT.md` before it is shown as ready for learners.
+6. **Refresh Spot the Phish and Study Buddy at their milestone 3:** update
+   `commit`, the case study text, `status` (remove `in-progress`) and run
+   `npm run all`.
+7. **Personal details for About:** the About section names the studio, not
+   you. Add your name, where you work, and how to reach you if you want
+   hiring managers to contact you from the site.
+8. When ready, turn search indexing on (see above).
+
 ## Commands
 
 ```bash

@@ -78,7 +78,7 @@
       <section class="cs-part" id="problem" aria-labelledby="problem-h">
         <p class="cs-part__num" aria-hidden="true">01</p>
         <h2 class="tl-h2" id="problem-h">The problem</h2>
-        <p class="tl-body">A studio that makes course pages, quizzes, handouts, learner tools and marketing pages has a drift problem. Each new project is a chance for a slightly different teal, a new shadow, or a button that fails contrast on a phone in the sun.</p>
+        <p class="tl-body">A studio that makes course pages, quizzes, handouts, learner tools and marketing pages has a drift problem. Each new project is a chance for a slightly different teal, a new shadow, or a button that fails contrast.</p>
 <p class="tl-body">The kit’s job is to stop that drift before it starts. Its standing rules say it plainly: they “apply to every project the studio makes”, and <strong>WCAG 2.2 AA is the minimum, every time</strong>.</p>
       </section>
       <section class="cs-part" id="decision" aria-labelledby="decision-h">
@@ -86,25 +86,25 @@
         <h2 class="tl-h2" id="decision-h">The decision</h2>
         <p class="tl-body">I built three visual directions before choosing one: Calm &amp; Editorial, Bold &amp; Playful, and Clean &amp; Technical. Each sample was labeled with its fonts, color codes and WCAG AA contrast ratios, so the choice was about fit, not guesswork. Calm &amp; Editorial won. The other two stay in the repo as an archive marked “do not build on these”.</p>
 <p class="tl-body">Then two firm decisions shaped everything after:</p>
-<ul class="prose-list"><li><strong>One file holds every design value.</strong> <code>tokens.css</code> is the only place a color, type size, space, radius, shadow or motion time is defined. Projects use <code>var(--…)</code> and nothing else.</li><li><strong>The guide is live, not a PDF.</strong> Every example is real markup with a Copy code button, and the contrast ratings are worked out in the browser from <code>tokens.css</code>. If a token changes, the guide shows the new ratio at once.</li></ul>
+<ul class="prose-list"><li><strong>One file holds every design value.</strong> <code>tokens.css</code> is the only place a color, type size, space, radius, shadow or motion time is defined. Projects use <code>var(--…)</code> and nothing else.</li><li><strong>The guide is live, not a PDF.</strong> Every example has a Copy code button, and the contrast ratings are worked out in the browser from <code>tokens.css</code>. If a token changes, the guide shows the new ratio at once.</li></ul>
       </section>
       <section class="cs-part" id="build" aria-labelledby="build-h">
         <p class="cs-part__num" aria-hidden="true">03</p>
         <h2 class="tl-h2" id="build-h">The build</h2>
-        <p class="tl-body">The kit is plain HTML, CSS and JavaScript with no framework. It holds 116 design tokens and 40 reusable <code>.tl-</code> components: buttons, cards, quiz choices, callouts, form fields, a navigation bar and a chart. The style guide has 15 sections and 15 copyable examples, from logo use to voice and tone.</p>
+        <p class="tl-body">The kit is plain HTML, CSS and JavaScript with no framework. It holds 116 design tokens and a library of <code>.tl-</code> components: buttons, cards, tags, quiz choices, callouts, form fields, a navigation bar and a chart. The style guide has 15 sections and 15 copyable examples, from logo use to voice and tone.</p>
 <p class="tl-body">It also sets rules that a style guide usually leaves to taste. Warm Gold is never text or an icon on a light background, because it is only 1.7:1 on white. Right and wrong answers always show an icon and words, never color alone. Cards get hairline borders instead of drop shadows.</p>
 <p class="tl-body">A check script, <code>scripts/check-a11y.cjs</code>, tests every approved color pairing against its WCAG threshold, then opens each page in Chromium at 1280px and 390px wide and runs axe-core. It also fails a phone layout that scrolls sideways.</p>
         <h3 class="tl-h4 cs-sub">What was hard</h3>
-        <p class="tl-body">Keeping the kit honest as real projects pushed on it. The first scroll story, a water cycle lesson, needed values the kit did not have yet: a card width, a phone scene height and a loop time. Those came back into the kit as tokens (commit <code>5a1c468</code>). The line chart in the literacy story did the same, and the kit gained chart color roles, a line-draw time that drops to zero under reduced motion, and a chart component (commit <code>2aea42c</code>).</p>
+        <p class="tl-body">Keeping the kit honest as real projects pushed on it. The first scroll story, a water cycle lesson, needed values the kit did not have yet: a card width, a phone scene height and a loop time. Those were added to this kit as tokens (commit <code>5a1c468</code>). Building the literacy story’s line chart led to chart color roles, a line-draw time that drops to zero under reduced motion, and a chart component (commit <code>2aea42c</code>).</p>
         <h3 class="tl-h4 cs-sub">What failed first</h3>
-        <p class="tl-body">Two of the three visual directions. Building all three cost time, but it made the choice concrete (commit <code>fcbdafa</code>).</p>
+        <p class="tl-body">Two of the three visual directions were set aside. Comparing them side by side is what made the choice concrete (commit <code>fcbdafa</code>).</p>
 <p class="tl-body">The first illustration example was a drawn SVG sample. It was replaced with a supplied illustration, “Planning by the sea”, compressed to 25 KB and 42 KB WebP files (commit <code>909e27d</code>).</p>
       </section>
       <section class="cs-part" id="result" aria-labelledby="result-h">
         <p class="cs-part__num" aria-hidden="true">04</p>
         <h2 class="tl-h2" id="result-h">The result</h2>
-        <dl class="stats"><div class="stat"><dt class="stat__label">color pairings pass their WCAG AA threshold</dt><dd class="stat__value">27/27</dd></div><div class="stat"><dt class="stat__label">page checks pass at 1280px and 390px</dt><dd class="stat__value">10/10</dd></div><div class="stat"><dt class="stat__label">design tokens in one file</dt><dd class="stat__value">116</dd></div></dl>
-        <p class="tl-body">The kit is at version 1.0, and the builds that came after it copy its files and rules. Running <code>npm run check</code> at commit <code>2aea42c</code> passes all 27 contrast pairings and all 10 page checks (5 pages at 2 widths).</p>
+        <dl class="stats"><div class="stat"><dt class="stat__label">contrast checks pass their WCAG AA threshold</dt><dd class="stat__value">27/27</dd></div><div class="stat"><dt class="stat__label">page checks pass at 1280px and 390px</dt><dd class="stat__value">10/10</dd></div><div class="stat"><dt class="stat__label">design tokens in one file</dt><dd class="stat__value">116</dd></div></dl>
+        <p class="tl-body">The kit is at version 1.0. Six of the builds in this portfolio copy its files and rules. The two earliest, the water cycle lesson and the literacy story, were built on an older studio kit, and both fed new tokens into this one. Running <code>npm run check</code> at commit <code>2aea42c</code> passes all 27 contrast checks and all 10 page checks (5 pages at 2 widths).</p>
 <p class="tl-body">This kit is not a learner tool, so there are no learner results to report.</p>
         <h3 class="tl-h4 cs-sub">What I would measure in a pilot</h3>
         <p class="tl-body">The real test of a kit is a new designer. In a pilot I would hand it to someone who has never seen it and measure:</p>

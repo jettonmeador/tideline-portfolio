@@ -57,7 +57,7 @@
   </header>
   <figure class="wrap cs-shot">
     <img class="" src="../../assets/thumbs/plant-cell-3d-960.webp" srcset="../../assets/thumbs/plant-cell-3d-640.webp 640w, ../../assets/thumbs/plant-cell-3d-960.webp 960w, ../../assets/thumbs/plant-cell-3d-1280.webp 1280w" sizes="(min-width: 1140px) 1080px, 94vw" width="1280" height="800" alt="The 3D plant cell, cut open with its 10 parts numbered, beside the Explore panel and a note on what makes plant cells different." fetchpriority="high" decoding="async">
-    <figcaption class="tl-caption">The cut-open cell on first load. Low power mode switched itself on because the test browser draws 3D in software. Run locally from the repo at commit <code>4eeb509</code>.</figcaption>
+    <figcaption class="tl-caption">The cut-open cell on first load. Low power mode switched itself on, probably because the test browser draws 3D in software. Run locally from the repo at commit <code>4eeb509</code>.</figcaption>
   </figure>
   <div class="wrap cs-body">
     <aside class="cs-aside">
@@ -93,21 +93,21 @@
         <p class="tl-body">The model has 10 numbered parts, from the cell wall to the Golgi apparatus. There are two tours: Parts of the cell, with 10 stops, and Follow a protein, with 6 stops from the nucleus to the membrane. A 6-question challenge asks students to find parts, and Compare with an animal cell fades out the wall, chloroplasts and vacuole and rounds the shape.</p>
 <p class="tl-body">On phones the details slide up in a bottom sheet. A Listen button reads the text aloud with the browser’s own voice, off until pressed. The science was checked against OpenStax Biology 2e and Concepts of Biology. Teachers get a one-page guide and a worksheet with the answer key on its own page.</p>
         <h3 class="tl-h4 cs-sub">What was hard</h3>
-        <p class="tl-body">Weight. Milestone 1 sent about 392 KB over the wire. Milestone 2 cut that to about 300 KB (24% less), and a device that gets the 2D diagram now downloads about 137 KB (65% less). Self-hosting the fonts alone took them from 197,292 bytes to 95,480.</p>
+        <p class="tl-body">Weight. Measured at milestone 2: milestone 1 had sent about 392 KB over the wire. Milestone 2 cut that to about 300 KB (24% less), and a device that gets the 2D diagram now downloads about 137 KB (65% less). Self-hosting the fonts alone took them from 197,292 bytes to 95,480.</p>
 <p class="tl-body">Getting the science right in 3D. Chloroplasts and mitochondria had ended up inside and behind the vacuole, which is wrong. They were moved out, and a layout check now fails if they drift back.</p>
         <h3 class="tl-h4 cs-sub">What failed first</h3>
         <p class="tl-body">Milestone 1 put all of three.js in the main bundle and loaded fonts from Google. Milestone 2 split three.js into its own bundle and self-hosted the fonts (commit <code>b4f6740</code>).</p>
-<p class="tl-body">The challenge gave answers away by showing part names. It now shows numbers only until a question is answered. Later the review also found that the animal cell’s wall folded into a box at the corners, and that the answer key printed with the student copy. Both are fixed (commit <code>4eeb509</code>).</p>
+<p class="tl-body">The challenge gave answers away by showing part names. It now shows numbers only until a question is answered (milestone 2). In milestone 3 the review also found that the animal cell’s wall folded into a box at the corners, and that the answer key printed with the student copy. Both are fixed (commit <code>4eeb509</code>).</p>
       </section>
       <section class="cs-part" id="result" aria-labelledby="result-h">
         <p class="cs-part__num" aria-hidden="true">04</p>
         <h2 class="tl-h2" id="result-h">The result</h2>
-        <dl class="stats"><div class="stat"><dt class="stat__label">automated checks pass, with 0 failures</dt><dd class="stat__value">166</dd></div><div class="stat"><dt class="stat__label">download for the 2D diagram, 65% less than milestone 1</dt><dd class="stat__value">137 KB</dd></div><div class="stat"><dt class="stat__label">numbered cell parts, in 3D and 2D</dt><dd class="stat__value">10</dd></div></dl>
-        <p class="tl-body">The lesson is finished at milestone 3. <code>npm run check</code> passes all 166 checks: 12 token-rule files, 34 contrast pairs, 8 page checks, 1 layout check and 111 state checks in 3D and 2D at 1366 and 320px wide.</p>
+        <dl class="stats"><div class="stat"><dt class="stat__label">automated checks pass, with 0 failures</dt><dd class="stat__value">166</dd></div><div class="stat"><dt class="stat__label">download for the 2D diagram at milestone 2, 65% less than milestone 1</dt><dd class="stat__value">137 KB</dd></div><div class="stat"><dt class="stat__label">numbered cell parts, in 3D and 2D</dt><dd class="stat__value">10</dd></div></dl>
+        <p class="tl-body">The lesson is finished at milestone 3. <code>npm run check</code> passes all 166 checks: 12 token-rule files, 34 contrast pairs, 8 page checks, 1 layout check and 111 state checks, mostly in 3D and 2D at 1366 and 320px wide.</p>
 <p class="tl-body">Speed is the open question. The automated tests run 3D in software, so their speed numbers mean nothing. The test plan still needs a real low-end Chromebook.</p>
         <h3 class="tl-h4 cs-sub">What I would measure in a pilot</h3>
         <p class="tl-body">In one or two grade 7 classes on their own Chromebooks, I would measure:</p>
-<ul class="prose-list"><li>challenge scores out of 6 and which parts are missed on the first try, both shown on the built-in results card,</li><li>how often low power mode or the 2D diagram switches on, and whether the model stays smooth for a 10-minute session,</li><li>whether results paste cleanly into Google Classroom, Canvas or Schoology,</li><li>and whether school network filters block anything, all items the test plan lists as still to check.</li></ul>
+<ul class="prose-list"><li>challenge scores out of 6 and which parts are missed on the first try, both shown on the built-in results card,</li><li>how often low power mode or the 2D diagram switches on, and whether the model stays smooth for a 10-minute session,</li><li>whether results paste cleanly into Google Classroom, Canvas or Schoology,</li><li>and whether school network filters block anything. The last two are on the test plan’s still-to-check list.</li></ul>
       </section>
     </div>
   </div>

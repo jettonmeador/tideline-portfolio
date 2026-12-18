@@ -78,7 +78,7 @@
       <section class="cs-part" id="problem" aria-labelledby="problem-h">
         <p class="cs-part__num" aria-hidden="true">01</p>
         <h2 class="tl-h2" id="problem-h">The problem</h2>
-        <p class="tl-body">A new line cook has about two weeks to learn the numbers that keep people from getting sick: cooking temperatures, hot and cold holding, cooling, reheating, thawing and date marking. There is no time for a course, the kitchen is loud, and the walk-in often has no signal.</p>
+        <p class="tl-body">A new line cook has about two weeks to learn the numbers that keep people from getting sick: cooking temperatures, hot and cold holding, cooling, reheating, thawing and date marking. There is little time for a course, and the app has to work offline, even in the walk-in.</p>
 <p class="tl-body">The manager guide sums up the approach: a round “takes about 3 minutes”, and “missed questions come back the next day, so daily beats cramming.”</p>
       </section>
       <section class="cs-part" id="decision" aria-labelledby="decision-h">
@@ -90,10 +90,10 @@
       <section class="cs-part" id="build" aria-labelledby="build-h">
         <p class="cs-part__num" aria-hidden="true">03</p>
         <h2 class="tl-h2" id="build-h">The build</h2>
-        <p class="tl-body">The app has 48 questions in four types (10 thermometer, 27 multiple choice, 7 Sort it and 4 Match) across 7 topics, plus a 14-term glossary that explains words the first time they appear. A printable quick reference card and a one-page manager guide with a QR code go on the kitchen wall.</p>
-<p class="tl-body">The brand kit gained two colors here, Cool Blue and Warm Ember, with their contrast checked. Hot and cold are always named in words or as a °F number too, never shown by color alone. The app ships 30 launch screens so it looks right when installed on an iPhone or iPad.</p>
+        <p class="tl-body">The app has 48 questions in four types (10 thermometer, 27 multiple choice, 7 Sort it and 4 Match) across 7 topics, plus a 14-term glossary that explains words the first time they appear. A printable quick reference card goes up at the stations, and a one-page manager guide with a QR code helps roll the app out.</p>
+<p class="tl-body">This app added two colors to its own copy of the brand tokens, Cool Blue and Warm Ember, with their contrast checked. Hot and cold are always named in words or as a °F number too, never shown by color alone. The app ships 30 launch screens so it looks right when installed on an iPhone or iPad.</p>
         <h3 class="tl-h4 cs-sub">What was hard</h3>
-        <p class="tl-body">Getting the numbers right when the source could not be reached. The build environment blocked fda.gov in milestones 1 and 2, so the numbers could not be checked against the Food Code text. Rather than hide that, <code>CONTENT.md</code> lists every number in the app with its Food Code section and the questions that use it. The 14 I am least sure of are flagged at the top. One example: ground meat is cooked to 155°F for 17 seconds in recent editions, but older codes, and many local ones, say 15. The app tells learners that their local health code wins.</p>
+        <p class="tl-body">Getting the numbers right when the source could not be reached. The build environment blocked fda.gov in all three milestones, so the numbers could not be checked against the Food Code text. Rather than hide that, <code>CONTENT.md</code> lists every number in the app with its Food Code section and the questions that use it. The 14 items I am least sure of are flagged at the top. One example: the app uses 155°F for 17 seconds for ground meat, which the repo believes recent editions say, but older codes, and many local ones, say 15. The app tells learners that their local health code wins.</p>
 <p class="tl-body">Making the right answer hard to guess. A review found the right choice was often the longest or sat in the same place, so answer order was shuffled across A to D and option lengths evened out.</p>
         <h3 class="tl-h4 cs-sub">What failed first</h3>
         <p class="tl-body">One question said “germs grow fastest between 125°F and 70°F”. That range is not in the Food Code. It was retired, and a check now fails if the wording comes back.</p>
@@ -103,7 +103,7 @@
       <section class="cs-part" id="result" aria-labelledby="result-h">
         <p class="cs-part__num" aria-hidden="true">04</p>
         <h2 class="tl-h2" id="result-h">The result</h2>
-        <dl class="stats"><div class="stat"><dt class="stat__label">automated checks pass, with 0 failures</dt><dd class="stat__value">237</dd></div><div class="stat"><dt class="stat__label">questions in 4 types across 7 topics</dt><dd class="stat__value">48</dd></div><div class="stat"><dt class="stat__label">numbers flagged to check against the Food Code first</dt><dd class="stat__value">14</dd></div></dl>
+        <dl class="stats"><div class="stat"><dt class="stat__label">automated checks pass, with 0 failures</dt><dd class="stat__value">237</dd></div><div class="stat"><dt class="stat__label">questions in 4 types across 7 topics</dt><dd class="stat__value">48</dd></div><div class="stat"><dt class="stat__label">items flagged to check against the Food Code first</dt><dd class="stat__value">14</dd></div></dl>
         <p class="tl-body">Version 3 is shipped. <code>npm test</code> passes all 237 checks: 51 brand and accessibility checks and 186 app checks, at 360, 390 and 1280px wide.</p>
 <p class="tl-body"><strong>It is not ready for real learners yet.</strong> The content list says it plainly: tick every number against the official Food Code text first. The test plan also lists checks that need real devices, including VoiceOver, TalkBack, and a real kitchen with wet or gloved hands.</p>
         <h3 class="tl-h4 cs-sub">What I would measure in a pilot</h3>

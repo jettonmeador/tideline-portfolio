@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jettonmeador.github.io/tideline-portfolio/assets/share/feedback-sim.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Halden conversation: A moment in the conversation: an illustration of Marcus at his desk, beside what you said, his reply, and a stage direction describing how he takes it.">
+<meta property="og:image:alt" content="The Halden conversation: Moment 1 of 8 of the Halden conversation. On the left, an illustration of Marcus at his desk, chin resting on his hand. On the right, what you said (“It’s about Halden. A couple of things are slipping, and I want us to sort them out together.”), a stage direction, and his reply: “Right. I had a feeling. Okay.” Trust and Clarity meters run along the top.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
@@ -56,8 +56,8 @@
     </div>
   </header>
   <figure class="wrap cs-shot">
-    <img class="" src="../../assets/thumbs/feedback-sim-960.webp" srcset="../../assets/thumbs/feedback-sim-640.webp 640w, ../../assets/thumbs/feedback-sim-960.webp 960w, ../../assets/thumbs/feedback-sim-1280.webp 1280w" sizes="(min-width: 1140px) 1080px, 94vw" width="1280" height="800" alt="A moment in the conversation: an illustration of Marcus at his desk, beside what you said, his reply, and a stage direction describing how he takes it." fetchpriority="high" decoding="async">
-    <figcaption class="tl-caption">Marcus reacts to the learner’s first reply. Run locally from the repo at commit <code>2044aff</code>.</figcaption>
+    <img class="" src="../../assets/thumbs/feedback-sim-960.webp" srcset="../../assets/thumbs/feedback-sim-640.webp 640w, ../../assets/thumbs/feedback-sim-960.webp 960w, ../../assets/thumbs/feedback-sim-1280.webp 1280w" sizes="(min-width: 1140px) 1080px, 94vw" width="1280" height="800" alt="Moment 1 of 8 of the Halden conversation. On the left, an illustration of Marcus at his desk, chin resting on his hand. On the right, what you said (“It’s about Halden. A couple of things are slipping, and I want us to sort them out together.”), a stage direction, and his reply: “Right. I had a feeling. Okay.” Trust and Clarity meters run along the top." fetchpriority="high" decoding="async">
+    <figcaption class="tl-caption">The opening moment: Marcus takes the learner’s first line. Run locally from the repo at commit <code>2044aff</code>, with the reply order fixed so the shot is the same every time.</figcaption>
   </figure>
   <div class="wrap cs-body">
     <aside class="cs-aside">
@@ -79,13 +79,13 @@
         <p class="cs-part__num" aria-hidden="true">01</p>
         <h2 class="tl-h2" id="problem-h">The problem</h2>
         <p class="tl-body">You were promoted to team lead in September. Until then, Marcus was your peer. He has nine years at the company, his client work is slipping, the client has noticed, and renewal talks are in January. Now you have to tell him.</p>
-<p class="tl-body">That first hard conversation with a former peer is one most new managers get no practice for. And most practice scenarios share a flaw: the right answer is easy to spot, so learners pick it without thinking.</p>
+<p class="tl-body">That first hard conversation with a former peer is one most new managers get no practice for. And practice scenarios have a common trap: if the right answer is easy to spot, learners pick it without thinking.</p>
       </section>
       <section class="cs-part" id="decision" aria-labelledby="decision-h">
         <p class="cs-part__num" aria-hidden="true">02</p>
         <h2 class="tl-h2" id="decision-h">The decision</h2>
         <p class="tl-body">A branching conversation that you play like a short illustrated story, about 12 minutes long.</p>
-<ul class="prose-list"><li><strong>Two hidden measures, three ways to talk.</strong> Every reply moves Trust and Clarity. Replies come in three styles: vague, blunt, and clear and caring.</li><li><strong>No scores while you play.</strong> The header shows bars and trend arrows. Exact numbers wait for the debrief, so learners respond to Marcus, not to points.</li><li><strong>Honesty can cost.</strong> At three moments the clear reply loses a little trust, and the coaching explains why that is still the right call.</li><li><strong>The whole script lives in one data file.</strong> The same rules engine runs in the browser and in a validator that plays every path.</li><li><strong>Nothing is saved or sent.</strong> Choices stay in the browser tab.</li></ul>
+<ul class="prose-list"><li><strong>Two measures, three ways to talk.</strong> Every reply can move Trust, Clarity or both. Replies come in three styles: vague, blunt, and clear and caring.</li><li><strong>No scores while you play.</strong> The header shows bars and trend arrows. Exact numbers wait for the debrief, so learners respond to Marcus, not to points.</li><li><strong>Honesty can cost.</strong> At three moments the clear reply loses a little trust, and the coaching explains why that is still the right call.</li><li><strong>The whole script lives in one data file.</strong> The same rules engine runs in the browser and in a validator that plays every path.</li><li><strong>Nothing is saved or sent.</strong> Choices stay in the browser tab.</li></ul>
       </section>
       <section class="cs-part" id="build" aria-labelledby="build-h">
         <p class="cs-part__num" aria-hidden="true">03</p>
@@ -96,7 +96,7 @@
         <p class="tl-body">Making the best reply hard to spot. The validator plays all 2,181 paths and fails the build if the clear reply is the longest too often, if the top score is common, if any single mistake leaves no mark on the final measures, or if an all-clear run hits 100. Today only 0.1% of paths reach the top score, and 39 of 112 two-mistake combinations still reach the plan ending.</p>
         <h3 class="tl-h4 cs-sub">What failed first</h3>
         <p class="tl-body">Marcus never changed his face. Milestone 1 shipped six expression images that were all the same file, 104,186 bytes each. Commit <code>f9904df</code> replaced five of them and taught the validator to flag expressions that share an image. The same commit fixed a crossfade that let the empty room show through Marcus mid-fade.</p>
-<p class="tl-body">The right answer gave itself away. A fresh-eyes review found it was usually the only reply that asked a question. Reply wording and lengths were rebalanced, and the validator now fails on length giveaways. The same review caught timeline slips, like a Thursday deck emailed about “yesterday”, and an ending summary that was false for most of the paths that led to it (commit <code>ef681c1</code>).</p>
+<p class="tl-body">The right answer gave itself away. A fresh-eyes review found it was usually the only reply that asked a question. So the vague and blunt replies now ask questions too (commit <code>ef681c1</code>). Reply lengths had already been evened out in milestone 2, and the validator fails on length giveaways. The same review caught timeline slips, like a Thursday deck emailed about “yesterday”, and an ending summary that was false for most of the paths that led to it.</p>
       </section>
       <section class="cs-part" id="result" aria-labelledby="result-h">
         <p class="cs-part__num" aria-hidden="true">04</p>

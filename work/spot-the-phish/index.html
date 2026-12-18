@@ -78,7 +78,7 @@
       <section class="cs-part" id="problem" aria-labelledby="problem-h">
         <p class="cs-part__num" aria-hidden="true">01</p>
         <h2 class="tl-h2" id="problem-h">The problem</h2>
-        <p class="tl-body">Phishing training often treats getting fooled as a knowledge gap. The module’s story says otherwise: “Getting fooled isn’t about being careless. Smart, careful people get caught when they’re rushed.” Phishing aims at feelings, not knowledge.</p>
+        <p class="tl-body">Phishing training can treat getting fooled as a knowledge gap. The module’s story says otherwise: “Getting fooled isn’t about being careless. Smart, careful people get caught when they’re rushed.” Phishing aims at feelings, not knowledge.</p>
 <p class="tl-body">The organization has a second need: proof. The module has to report completion and a score to whatever LMS the client uses.</p>
       </section>
       <section class="cs-part" id="decision" aria-labelledby="decision-h">
@@ -91,9 +91,9 @@
         <p class="cs-part__num" aria-hidden="true">03</p>
         <h2 class="tl-h2" id="build-h">The build</h2>
         <p class="tl-body">The module has 5 story scenes, 5 tells (sender, urgency, link, attachment and request) plus a recap, 8 practice emails (5 phishing and 3 safe) and a 6-question check. Links can be revealed by hover, keyboard focus or press-and-hold on a phone. The scenes and icons are hand-drawn SVG.</p>
-<p class="tl-body">Under the hood it bookmarks the exact screen or email, saves progress after every screen and answer, records each inbox decision and check answer as an interaction, and keeps its saved data under the 4,096-character limit, with a smaller fallback if it would go over. The upload zip is 14 files and 72.6 KB, and rebuilding it without changes produces the same bytes. Outside an LMS it runs in a clearly marked preview mode.</p>
+<p class="tl-body">Under the hood it bookmarks the exact screen or email, saves progress after every screen and answer, records each inbox decision and check answer as an interaction, and keeps its saved data within the 4,096-character limit, with a smaller fallback if it would go over. The upload zip is 14 files and 72.6 KB, and rebuilding it without changes produces the same bytes. Outside an LMS it runs in a clearly marked preview mode.</p>
         <h3 class="tl-h4 cs-sub">What was hard</h3>
-        <p class="tl-body">SCORM’s edge cases, which is where modules usually break in real LMSs. A learner who quits halfway must come back to the same email. A passed status must never be downgraded on a later visit. Nothing may be sent after the course says it has finished. The saved data must fit in 4,096 characters. The end-to-end test walks through every one of these.</p>
+        <p class="tl-body">SCORM’s edge cases. A learner who quits halfway must come back to the same email. A passed status must never be downgraded on a later visit. Nothing may be sent after the course says it has finished. The saved data must fit in 4,096 characters. The end-to-end test checks the first three, confirms a real save stays within 4,096 characters, and confirms the harness rejects anything longer.</p>
         <h3 class="tl-h4 cs-sub">What failed first</h3>
         <p class="tl-body">Nothing is recorded yet. Milestone 1 is a single commit, and the repo does not log what was tried and dropped. This section will be filled in at the milestone 3 refresh.</p>
       </section>
@@ -101,7 +101,7 @@
         <p class="cs-part__num" aria-hidden="true">04</p>
         <h2 class="tl-h2" id="result-h">The result</h2>
         <dl class="stats"><div class="stat"><dt class="stat__label">end-to-end SCORM checks pass</dt><dd class="stat__value">29/29</dd></div><div class="stat"><dt class="stat__label"><code>LMSSetValue</code> calls in the test, with 0 errors</dt><dd class="stat__value">279</dd></div><div class="stat"><dt class="stat__label">brand and accessibility checks pass</dt><dd class="stat__value">61/61</dd></div></dl>
-        <p class="tl-body">On main today, <code>npm test</code> passes 29 checks through the strict harness. The test plays the story and tells, does half the inbox, closes, relaunches and resumes, fails the check at 67%, retakes and passes at 83%, then saves and exits. Across three sessions it makes 279 <code>LMSSetValue</code> calls, and every call returns without error. The brand check passes 61 of 61, covering 17 screens at 2 widths.</p>
+        <p class="tl-body">On main today, <code>npm test</code> passes 29 checks through the strict harness. The test plays the story and tells, does half the inbox, closes, relaunches and resumes, fails the check at 67%, retakes and passes at 83%, then saves and exits. Across three sessions it makes 279 <code>LMSSetValue</code> calls, and every call returns without error. The brand check passes 61 of 61, covering 16 module screens and the harness page at 2 widths.</p>
 <p class="tl-body">Still to come: it has not been tried in a real LMS, and main has no test plan or share preview tags yet. No learners have taken it.</p>
         <h3 class="tl-h4 cs-sub">What I would measure in a pilot</h3>
         <p class="tl-body">The repo does not name pilot measures yet. First I would load the package into a real LMS and confirm status, score and bookmarks behave as they do in the harness. Then, with one team of front-line staff, I would measure:</p>
